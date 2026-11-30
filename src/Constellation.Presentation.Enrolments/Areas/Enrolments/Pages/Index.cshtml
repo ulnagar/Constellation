@@ -3,4 +3,15 @@
 @{
 }
 
-<h3>This worked</h3>
+<ul>
+    @foreach (var student in Model.Students)
+    {
+        <li>@student.Name</li>
+        <ul>
+            @foreach (var application in Model.Applications.Where(entry => entry.StudentId == student.Id))
+            {
+                <li>@application.Grade - @application.Program</li>
+            }
+        </ul>
+    }
+</ul>

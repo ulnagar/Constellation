@@ -44,5 +44,9 @@ public static class ImportErrors
     public static readonly Func<string, Error> IncompleteFieldGroup = group => new(
         "Import.Mapping.IncompleteFieldGroup",
         $"The group {group} is missing some required fields");
+
+    public static readonly Func<Error, int, Error> ValueConversionError = (error, row) => new(
+        "Import.Mapping.ValueConversionError",
+        $"Error in row {row}: value could not be converted:{Environment.NewLine}{error.Code}: {error.Message}");
 }
 

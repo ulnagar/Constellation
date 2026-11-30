@@ -13,20 +13,10 @@ public static class ImportRowValueAccessor
         IReadOnlyDictionary<string, string?> columnMapping,
         string fieldKey)
     {
-        if (!IsMapped(columnMapping, fieldKey))
+        if (!columnMapping.TryGetValue(fieldKey, out string? header) || string.IsNullOrWhiteSpace(header))
             return null;
 
-        if (!columnMapping.ContainsKey(fieldKey))
-            return null;
-
-        string? key = columnMapping[fieldKey];
-
-        if (string.IsNullOrWhiteSpace(key))
-            return null;
-
-        string? rawValue = row.Values.GetValueOrDefault(key);
-
-        return Normalize(rawValue);
+        return Normalize(row.Values.GetValueOrDefault(header));
     }
 
     private static string? Normalize(string? value)

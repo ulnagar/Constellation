@@ -48,6 +48,14 @@ internal sealed class EnrolmentParentRepository : IEnrolmentParentRepository
             .Where(p => parentIds.Contains(p.Id))
             .ToListAsync(cancellationToken);
 
+    public async Task<List<EnrolmentParent>> GetListFromEmails(
+        List<string> emails,
+        CancellationToken cancellationToken = default) =>
+        await _context
+            .Set<EnrolmentParent>()
+            .Where(parent => emails.Contains(parent.Email.Email))
+            .ToListAsync(cancellationToken);
+
     public void Insert(EnrolmentParent parent) => _context.Set<EnrolmentParent>().Add(parent);
     
     public void Remove(EnrolmentParent parent) => _context.Set<EnrolmentParent>().Remove(parent);

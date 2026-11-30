@@ -107,60 +107,69 @@
 				</div>
 			</div>
 		</div>
-
-		<form method="post">
-			<div class="content-box">
-				<div class="form-box">
-					<div class="form-value">
-						<h2>Register an account</h2>
+        
+		@if (string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <form method="post">
+                <div class="content-box">
+                    <div class="form-box">
+                        <div class="form-value">
+                            <h2>Register an account</h2>
 				
-						<div class="inputbox">
-							<span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
-							<input asp-for="FirstName"/>
-							<label asp-for="FirstName">First Name</label>
-							<span asp-validation-for="FirstName" class="text-danger"></span>
-						</div>
+                            <div class="inputbox">
+                                <span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
+                                <input asp-for="FirstName"/>
+                                <label asp-for="FirstName">First Name</label>
+                                <span asp-validation-for="FirstName" class="text-danger"></span>
+                            </div>
 					
-						<div class="inputbox">
-							<input asp-for="PreferredName"/>
-							<label asp-for="PreferredName">Preferred Name</label>
-							<span asp-validation-for="PreferredName" class="text-danger"></span>
-						</div>
+                            <div class="inputbox">
+                                <input asp-for="PreferredName"/>
+                                <label asp-for="PreferredName">Preferred Name</label>
+                                <span asp-validation-for="PreferredName" class="text-danger"></span>
+                            </div>
 					
-						<div class="inputbox">
-							<span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
-							<input asp-for="LastName"/>
-							<label asp-for="LastName">Last Name</label>
-							<span asp-validation-for="LastName" class="text-danger"></span>
-						</div>
+                            <div class="inputbox">
+                                <span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
+                                <input asp-for="LastName"/>
+                                <label asp-for="LastName">Last Name</label>
+                                <span asp-validation-for="LastName" class="text-danger"></span>
+                            </div>
 						
-						<div class="inputbox">
-							<span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
-							<input asp-for="Email"/>
-							<label asp-for="Email">Email Address</label>
-							<span asp-validation-for="Email" class="text-danger"></span>
-						</div>
+                            <div class="inputbox">
+                                <span class="glyphicon glyphicon-registration-mark" title="Required" aria-hidden="true"></span>
+                                <input asp-for="Email"/>
+                                <label asp-for="Email">Email Address</label>
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
 						
-						<div class="inputbox">
-							<input asp-for="Phone" />
-							<label asp-for="Phone">Mobile Number</label>
-							<span asp-validation-for="Phone" class="text-danger"></span>
-						</div>
+                            <div class="inputbox">
+                                <input asp-for="Phone" />
+                                <label asp-for="Phone">Mobile Number</label>
+                                <span asp-validation-for="Phone" class="text-danger"></span>
+                            </div>
 						
-						<button type="submit">Register</button>
-					</div>
-				</div>
-			</div>
-		</form>
+                            <button type="submit">Register</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        }
+        else
+        {
+                <div class="content-box">
+                    <div class="form-box">
+					    <div class="form-value">
+						    <h2>Register an account</h2>
+                            <div class="login-text">
+                                <p>@Model.Message</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        }
 
 	</section>
-
-	<div class="modal fade" tabindex="-1" id="page-modal">
-		<div class="modal-dialog" style="max-width: 600px;">
-			<div id="modal-content" class="modal-content">
-			</div>
-		</div>
-	</div>
 
 	<script src="~/lib/jquery/jquery.min.js"></script>
 	<partial name="_ValidationScriptsPartial"/>

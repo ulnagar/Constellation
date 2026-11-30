@@ -80,6 +80,7 @@ public interface IEmailService
 
     // Auth Emails
     Task SendMagicLinkLoginEmail(MagicLinkEmail notification);
+    Task<Result> SendEnrolmentPortalLoginEmail(Name name, string link, EmailAddress emailAddress, CancellationToken cancellationToken = default);
 
     // Awards Emails
     Task SendAwardCertificateParentEmail(List<EmailRecipient> recipients, AttachmentResponse certificate, StudentAward award, Student student, StaffMember teacher, CancellationToken cancellationToken = default);

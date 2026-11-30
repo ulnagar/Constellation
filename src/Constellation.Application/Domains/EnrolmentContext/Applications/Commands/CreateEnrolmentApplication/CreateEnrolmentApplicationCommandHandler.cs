@@ -6,6 +6,7 @@ using Core.Models.EnrolmentContext.Application;
 using Core.Models.EnrolmentContext.Application.Errors;
 using Core.Models.EnrolmentContext.Application.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentParent;
+using Core.Models.EnrolmentContext.EnrolmentParent.Errors;
 using Core.Models.EnrolmentContext.EnrolmentParent.Identifiers;
 using Core.Models.EnrolmentContext.EnrolmentParent.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentStudent;
@@ -62,29 +63,39 @@ internal sealed class CreateEnrolmentApplicationCommandHandler
             _studentRepository.Insert(existingStudent);
         }
 
-        EnrolmentParent? existingParent = await GetExistingParent(
+        Result<EnrolmentParent> existingParent = await GetExistingParent(
             request.ParentEmailAddress,
             cancellationToken);
 
-        if (existingParent is null && request.ParentName is not null)
+        EnrolmentParent? parent = null;
+
+        if (existingParent.IsFailure)
         {
-            existingParent = EnrolmentParent.Create(
-                null,
-                request.ParentName,
-                request.ParentEmailAddress,
-                request.ParentPhoneNumber,
-                request.MailingAddress);
+            if (existingParent.Error == EnrolmentParentErrors.MultipleParentsWithSameEmail)
+                return Result.Failure(existingParent.Error);
 
-            _parentRepository.Insert(existingParent);
+            if (request.ParentName is not null)
+            {
+                parent = EnrolmentParent.Create(
+                    null,
+                    request.ParentName,
+                    request.ParentEmailAddress,
+                    request.ParentPhoneNumber,
+                    request.MailingAddress);
+
+                _parentRepository.Insert(parent);
+            }
         }
+        else
+            parent = existingParent.Value;
 
-        if (existingParent is null)
+        if (parent is null)
             return Result.Failure(EnrolmentApplicationErrors.ParentRequired);
 
         Result<Application> application = Application.Create(
             request.PeriodId,
             existingStudent.Id,
-            existingParent,
+            parent,
             request.ApplicationReference,
             request.CurrentSchoolCode,
             request.CurrentSchool,
@@ -143,7 +154,7 @@ internal sealed class CreateEnrolmentApplicationCommandHandler
         return null;
     }
 
-    private async Task<EnrolmentParent?> GetExistingParent(
+    private async Task<Result<EnrolmentParent>> GetExistingParent(
         EmailAddress? email,
         CancellationToken cancellationToken = default)
     {
@@ -161,10 +172,16 @@ internal sealed class CreateEnrolmentApplicationCommandHandler
 
         if (email is not null)
         {
-            EnrolmentParent? existingParent = await _parentRepository.GetByEmail(email, cancellationToken);
+            List<EnrolmentParent>? existingParent = await _parentRepository.GetByEmail(email, cancellationToken);
 
-            if (existingParent is not null)
-                return existingParent;
+            if (existingParent.Count == 1)
+                return existingParent.First();
+
+            if (existingParent.Count > 1)
+                _logger
+                    .ForContext(nameof(EmailAddress), email, true)
+                    .ForContext(nameof(Error), EnrolmentParentErrors.MultipleParentsWithSameEmail, true)
+                    .Warning("More than one Enrolment Parent found with the same email address");
         }
 
         return null;

@@ -9,6 +9,7 @@ using Core.Models.EnrolmentContext.Application;
 using Core.Models.EnrolmentContext.Application.Errors;
 using Core.Models.EnrolmentContext.Application.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentParent;
+using Core.Models.EnrolmentContext.EnrolmentParent.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentPeriod;
 using Core.Models.EnrolmentContext.EnrolmentPeriod.Identifiers;
 using Core.Models.EnrolmentContext.EnrolmentPeriod.Repositories;
@@ -23,6 +24,7 @@ using Import.Models;
 using Interfaces;
 using Models;
 using System.Collections.Generic;
+using System.Data;
 
 internal sealed class ImportApplicationsCommandHandler
 : ICommandHandler<ImportApplicationsCommand, ImportRunResult<Application>>
@@ -32,6 +34,7 @@ internal sealed class ImportApplicationsCommandHandler
     private readonly IEnrolmentApplicationRepository _applicationRepository;
     private readonly IEnrolmentStudentRepository _studentRepository;
     private readonly IEnrolmentPeriodRepository _periodRepository;
+    private readonly IEnrolmentParentRepository _parentRepository;
     private readonly IEnrolmentUnitOfWork _unitOfWork;
 
     public ImportApplicationsCommandHandler(
@@ -40,6 +43,7 @@ internal sealed class ImportApplicationsCommandHandler
         IEnrolmentApplicationRepository applicationRepository,
         IEnrolmentStudentRepository studentRepository,
         IEnrolmentPeriodRepository periodRepository,
+        IEnrolmentParentRepository parentRepository,
         IEnrolmentUnitOfWork unitOfWork)
     {
         _stagingCache = stagingCache;
@@ -47,6 +51,7 @@ internal sealed class ImportApplicationsCommandHandler
         _applicationRepository = applicationRepository;
         _studentRepository = studentRepository;
         _periodRepository = periodRepository;
+        _parentRepository = parentRepository;
         _unitOfWork = unitOfWork;
     }
 
@@ -64,6 +69,8 @@ internal sealed class ImportApplicationsCommandHandler
         int succeeded = 0;
         List<RowImportFailure> failed = [];
 
+        IReadOnlyDictionary<string, EnrolmentParent> existingParents = await LoadExistingParentsAsync(staged.Rows, request.Mapping.Mappings, cancellationToken);
+
         foreach (StagedImportRow row in staged.Rows)
         {
             Result<ApplicationMatchResult> match = await FindMatchAsync(request.PeriodId, row, request.Mapping.Mappings, cancellationToken);
@@ -77,7 +84,7 @@ internal sealed class ImportApplicationsCommandHandler
 
             if (match.Value.IsNew)
             {
-                Result<(Application Application, EnrolmentStudent Student)> mapped = await _rowMapper.MapNew(row, request.Mapping.Mappings, new(period), cancellationToken);
+                Result<(Application Application, EnrolmentStudent Student)> mapped = await _rowMapper.MapNew(row, request.Mapping.Mappings, new(period, existingParents), cancellationToken);
 
                 if (mapped.IsFailure)
                 {
@@ -91,7 +98,7 @@ internal sealed class ImportApplicationsCommandHandler
             }
             else if (match.Value.Application is not null)
             {
-                Result mapped = await _rowMapper.ApplyUpdates((match.Value.Application!, match.Value.Student!), row, request.Mapping.Mappings, new(period, match.Value.Student), cancellationToken);
+                Result mapped = await _rowMapper.ApplyUpdates((match.Value.Application!, match.Value.Student!), row, request.Mapping.Mappings, new(period, existingParents, match.Value.Student), cancellationToken);
 
                 if (mapped.IsFailure)
                 {
@@ -103,7 +110,7 @@ internal sealed class ImportApplicationsCommandHandler
             }
             else if (match.Value.Student is not null)
             {
-                Result<(Application, EnrolmentStudent)> mapped = await _rowMapper.MapNewWithExistingStudent(row, request.Mapping.Mappings, new(period, match.Value.Student), cancellationToken);
+                Result<(Application, EnrolmentStudent)> mapped = await _rowMapper.MapNewWithExistingStudent(row, request.Mapping.Mappings, new(period, existingParents, match.Value.Student), cancellationToken);
 
                 if (mapped.IsFailure)
                 {
@@ -202,5 +209,32 @@ internal sealed class ImportApplicationsCommandHandler
         public static ApplicationMatchResult New() => new(null, null, true);
         public static ApplicationMatchResult Existing(Application application, EnrolmentStudent student) => new(application, student, false);
         public static ApplicationMatchResult ExistingStudent(EnrolmentStudent student) => new(null, student, false);
+    }
+
+    private async Task<IReadOnlyDictionary<string, EnrolmentParent>> LoadExistingParentsAsync(
+        IEnumerable<StagedImportRow> rows,
+        Dictionary<string, string?> mappings,
+        CancellationToken cancellationToken = default)
+    {
+        List<string> emails = rows
+            .Select(row => ImportRowValueAccessor.Get(row, mappings, EnrolmentApplicationImportFields.ParentEmailAddress)?.Trim())
+            .Where(email => !string.IsNullOrWhiteSpace(email))
+            .Select(email => email!)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+        Dictionary<string, EnrolmentParent> result = new Dictionary<string, EnrolmentParent>(StringComparer.OrdinalIgnoreCase);
+
+        if (emails.Count == 0)
+            return result;
+
+        // Tracked (no AsNoTracking): ApplyUpdates may modify these, and new
+        // applications will reference them, so they must belong to this context.
+        List<EnrolmentParent> parents = await _parentRepository.GetListFromEmails(emails, cancellationToken);
+
+        foreach (EnrolmentParent parent in parents)
+            result.TryAdd(parent.Email.Value, parent); // tolerate pre-existing duplicates
+
+        return result;
     }
 }

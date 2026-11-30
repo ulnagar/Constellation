@@ -46,7 +46,8 @@ public sealed partial class Service : IEmailService
     public async Task<Result> SendEnrolmentPortalLoginEmail(
         Name name,
         string link,
-        EmailRecipient recipient)
+        EmailAddress emailAddress,
+        CancellationToken cancellationToken = default)
     {
         EnrolmentPortalEmailLoginEmailViewModel viewModel = new()
         {
@@ -68,8 +69,13 @@ public sealed partial class Service : IEmailService
             rendered.PlainText,
             rendered.Html);
 
-        message.AddRecipient(recipient, EmailRecipientType.To);
+        Result<EmailRecipient> recipient = EmailRecipient.Create(name, emailAddress);
 
-        return await _emailSender.Send(message, includeTracking: false);
+        if (recipient.IsFailure)
+            return recipient;
+
+        message.AddRecipient(recipient.Value, EmailRecipientType.To);
+
+        return await _emailSender.Send(message, includeTracking: false, cancellationToken: cancellationToken);
     }
 }

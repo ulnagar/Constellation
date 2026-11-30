@@ -22,4 +22,8 @@ public static class EnrolmentParentErrors
     public static readonly Error ParentAlreadyLinkedToUser = new(
         "Enrolment.Parent.ParentAlreadyLinkedToUser",
         "The parent is already linked to a user and cannot be linked to another user");
+
+    public static readonly Error MultipleParentsWithSameEmail = new(
+        "Enrolment.Parent.MultipleParentsWithSameEmail",
+        "There are more than one parents present with the same email address");
 }

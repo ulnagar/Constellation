@@ -4,7 +4,6 @@ using Application.Abstractions;
 using Application.Domains.EnrolmentContext.Interfaces;
 using Application.Extensions;
 using Application.Interfaces.Services;
-using Constellation.Application.DTOs.EmailRequests;
 using Core.Models.EnrolmentContext.EnrolmentUser;
 using Core.Models.EnrolmentContext.EnrolmentUser.Errors;
 using Core.Shared;
@@ -48,37 +47,10 @@ internal sealed class EnrolmentAuthService
             return Result.Failure(EnrolmentUserErrors.NotFoundByEmail(email));
         }
 
-        string token = await _userManager.GenerateEmailLoginTokenAsync(user);
+        if (!user.EmailConfirmed)
+            return await SendEmailConfirmationToken(user, cancellationToken);
 
-        // Create login url with embedded token
-        string link = QueryHelpers.AddQueryString(
-            $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
-            new Dictionary<string, string?> { ["userId"] = user.Id.ToString(), ["token"] = token });
-
-        // Email login url to user
-        MagicLinkEmail notification = new()
-        {
-            Link = link,
-            Name = user.Name.DisplayName
-        };
-
-        Result<EmailRecipient> recipient = EmailRecipient.Create(user.Name.DisplayName, user.Email!);
-
-        if (recipient.IsFailure)
-        {
-            _logger
-                .ForContext(nameof(EnrolmentUser), user, true)
-                .ForContext(nameof(Error), recipient.Error, true)
-                .Warning("Failed to send login token via email");
-
-            return Result.Failure(recipient.Error);
-        }
-
-        notification.Recipients.Add(recipient.Value);
-
-        await _emailService.SendMagicLinkLoginEmail(notification);
-        
-        return Result.Success();
+        return await SendEmailLoginToken(user, cancellationToken);
     }
 
     public Task<Result> SendLoginTokenViaSms(PhoneNumber number, CancellationToken cancellationToken = default)
@@ -93,7 +65,9 @@ internal sealed class EnrolmentAuthService
         CancellationToken cancellationToken = default)
     {
         EnrolmentUser? user = await _userManager.FindByEmailAsync(emailAddress);
-        string token;
+
+        if (user is not null && user.EmailConfirmed)
+            return await SendEmailLoginToken(user, cancellationToken);
 
         if (user is null)
         {
@@ -119,27 +93,59 @@ internal sealed class EnrolmentAuthService
 
                 return Result.Failure(Error.FromIdentityResult(result));
             }
+        }
 
-            token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
-        }
-        else
-        {
-            token = await _userManager.GenerateEmailLoginTokenAsync(user);
-        }
-        
+        return await SendEmailConfirmationToken(user, cancellationToken);
+    }
+
+    private async Task<Result> SendEmailConfirmationToken(
+        EnrolmentUser user, 
+        CancellationToken cancellationToken = default)
+    {
+        string token = await _userManager.GenerateEmailConfirmationTokenAsync(user);
+
         string link = QueryHelpers.AddQueryString(
             $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
             new Dictionary<string, string?> { ["userId"] = user.Id.ToString(), ["token"] = token });
 
-        Result emailResult = await _emailService.SendRegistrationConfirmationEmail(name, emailAddress, link, cancellationToken);
+        EmailAddress email = EmailAddress.FromValue(user.Email);
+
+        Result emailResult = await _emailService.SendRegistrationConfirmationEmail(user.Name, email, link, cancellationToken);
 
         if (emailResult.IsFailure)
         {
             _logger
-                .ForContext(nameof(Name), name, true)
+                .ForContext(nameof(Name), user.Name, true)
                 .ForContext("Token", token)
                 .ForContext(nameof(Error), emailResult.Error, true)
                 .Error("Failed to send registration confirmation email");
+        }
+
+        return Result.Success();
+    }
+
+    private async Task<Result> SendEmailLoginToken(
+        EnrolmentUser user,
+        CancellationToken cancellationToken = default)
+    {
+        string token = await _userManager.GenerateEmailLoginTokenAsync(user);
+
+        // Create login url with embedded token
+        string link = QueryHelpers.AddQueryString(
+            $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
+            new Dictionary<string, string?> { ["userId"] = user.Id.ToString(), ["token"] = token });
+
+        EmailAddress email = EmailAddress.FromValue(user.Email);
+
+        Result emailResult = await _emailService.SendEnrolmentPortalLoginEmail(user.Name, link, email, cancellationToken);
+
+        if (emailResult.IsFailure)
+        {
+            _logger
+                .ForContext(nameof(Name), user.Name, true)
+                .ForContext("Token", token)
+                .ForContext(nameof(Error), emailResult.Error, true)
+                .Error("Failed to send login email");
         }
 
         return Result.Success();
