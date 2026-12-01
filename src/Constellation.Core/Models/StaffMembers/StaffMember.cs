@@ -250,11 +250,12 @@ public sealed class StaffMember : AggregateRoot, IAuditableEntity
         Gender gender,
         bool isShared)
     {
-        if (EmployeeId != EmployeeId.Empty)
+        if (employeeId != EmployeeId.Empty)
             EmployeeId = employeeId;
 
         Name = name;
         Gender = gender;
+        IsShared = isShared;
 
         if (EmailAddress != emailAddress)
         {

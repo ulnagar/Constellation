@@ -28,7 +28,7 @@ public sealed class EmployeeId : ValueObject<EmployeeId, string>, IValueObject<E
         if (!RegularExpressions.EmployeeId().IsMatch(value))
             return Result.Failure<EmployeeId>(EmployeeIdErrors.InvalidValue(value));
 
-        return new EmployeeId(value);
+        return new EmployeeId(value.Trim());
     }
 
     public override string ToString() => Value;

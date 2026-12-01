@@ -26,7 +26,7 @@ public sealed class StudentReferenceNumber : ValueObject<StudentReferenceNumber,
         if (!RegularExpressions.StudentReferenceNumber().IsMatch(srn))
             return Result.Failure<StudentReferenceNumber>(StudentReferenceNumberErrors.InvalidValue(srn));
 
-        return new StudentReferenceNumber(srn);
+        return new StudentReferenceNumber(srn.Trim());
     }
 
     public override string ToString() => Value;
