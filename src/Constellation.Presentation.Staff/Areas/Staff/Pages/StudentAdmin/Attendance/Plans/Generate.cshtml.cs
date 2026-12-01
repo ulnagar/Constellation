@@ -3,7 +3,6 @@ namespace Constellation.Presentation.Staff.Areas.Staff.Pages.StudentAdmin.Attend
 using Application.Domains.Schools.Models;
 using Application.Domains.Schools.Queries.GetSchoolsForSelectionList;
 using Application.Domains.Students.Queries.GetCurrentStudentsAsDictionary;
-using Application.Extensions;
 using Constellation.Application.Common.PresentationModels;
 using Constellation.Application.Domains.Attendance.Plans.Commands.GenerateAttendancePlans;
 using Constellation.Application.Models.Auth;
@@ -57,8 +56,10 @@ public class GenerateModel : BasePageModel
     public StudentId StudentId { get; set; } = StudentId.Empty;
     [BindProperty]
     public SchoolCode SchoolCode { get; set; } = SchoolCode.Empty;
-    [BindProperty]
-    public int? Grade { get; set; }
+
+    [BindProperty] 
+    public Grade Grade { get; set; } = Grade.Empty;
+
 
     public async Task OnGet(CancellationToken cancellationToken) => await PreparePage(cancellationToken);
 
@@ -100,12 +101,12 @@ public class GenerateModel : BasePageModel
 
         Schools = new SelectList(schools.Value.OrderBy(entry => entry.Name), nameof(SchoolSelectionListResponse.Code), nameof(SchoolSelectionListResponse.Name));
 
-        Grades = new SelectList(Constellation.Core.Enums.Grade.GetOptions.Where(grade => grade.Order > 0), nameof(Core.Enums.Grade.Value), nameof(Core.Enums.Grade.Name));
+        Grades = new(Grade.GetOptions.Where(grade => grade.Order > 0), nameof(Grade.Value), nameof(Grade.Name));
     }
 
     public async Task<IActionResult> OnPost(CancellationToken cancellationToken = default)
     {
-        if (StudentId == StudentId.Empty && SchoolCode == SchoolCode.Empty && !Grade.HasValue)
+        if (StudentId == StudentId.Empty && SchoolCode == SchoolCode.Empty && Grade != Grade.Empty)
         {
             Error error = new("Validation.Page.EmptyValues", "You must select a value for Student, Grade, or School to continue");
 
@@ -120,23 +121,10 @@ public class GenerateModel : BasePageModel
             return Page();
         }
 
-        Grade? grade = Grade switch
-        {
-            5 => Core.Enums.Grade.Y05,
-            6 => Core.Enums.Grade.Y06,
-            7 => Core.Enums.Grade.Y07,
-            8 => Core.Enums.Grade.Y08,
-            9 => Core.Enums.Grade.Y09,
-            10 => Core.Enums.Grade.Y10,
-            11 => Core.Enums.Grade.Y11,
-            12 => Core.Enums.Grade.Y12,
-            _ => null
-        };
-
         GenerateAttendancePlansCommand command = new(
             StudentId,
             SchoolCode,
-            grade);
+            Grade);
 
         _logger
             .ForContext(nameof(GenerateAttendancePlansCommand), command, true)
