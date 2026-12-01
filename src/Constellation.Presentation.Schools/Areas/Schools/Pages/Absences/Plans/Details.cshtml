@@ -1203,7 +1203,7 @@
 
         function removeNote(index)
         {
-            $('tr[name="Notes[' + noteIndex + ']"]').remove();
+            $('tr[name="Notes[' + index + ']"]').remove();
 
             $('#notes-list > input[name*="Notes[' + index + ']"]').remove();
         }
