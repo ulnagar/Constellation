@@ -1201,6 +1201,13 @@
             $('#free-periods-list > input[name*="FreePeriods[' + index + ']"]').remove();
         }
 
+        function removeNote(index)
+        {
+            $('tr[name="Notes[' + index + ']"]').remove();
+
+            $('#notes-list > input[name*="Notes[' + index + ']"]').remove();
+        }
+
         function removeMissedLesson(index)
         {
             $('tr[name="MissedLessons[' + index + ']"]').remove();
