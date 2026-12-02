@@ -8,6 +8,6 @@ public interface IMessageTemplateRepository
     Task<MessageTemplate> GetById(TemplateId id, CancellationToken cancellationToken = default);
     Task<MessageTemplate?> GetByName(string name, CancellationToken cancellationToken = default);
 
-    void Insert(MessageTemplate template);
-    void Remove(MessageTemplate template);
+    void Insert(MessageTemplate messageTemplate);
+    void Remove(MessageTemplate messageTemplate);
 }

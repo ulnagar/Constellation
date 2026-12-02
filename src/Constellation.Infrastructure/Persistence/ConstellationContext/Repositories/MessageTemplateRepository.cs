@@ -37,7 +37,7 @@ internal sealed class MessageTemplateRepository : IMessageTemplateRepository
             .Set<MessageTemplate>()
             .FirstOrDefaultAsync(entry => entry.Name == name, cancellationToken);
 
-    public void Insert(MessageTemplate template) => _context.Set<MessageTemplate>().Add(template);
+    public void Insert(MessageTemplate messageTemplate) => _context.Set<MessageTemplate>().Add(messageTemplate);
 
-    public void Remove(MessageTemplate template) => _context.Set<MessageTemplate>().Remove(template);
+    public void Remove(MessageTemplate messageTemplate) => _context.Set<MessageTemplate>().Remove(messageTemplate);
 }

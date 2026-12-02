@@ -23,7 +23,9 @@ public sealed class Request : AggregateRoot, IAuditableEntity
     private readonly List<PeriodId> _periodIds = [];
     private readonly List<RequestNote> _notes = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Request() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private Request(
         StudentId studentId,
@@ -75,17 +77,17 @@ public sealed class Request : AggregateRoot, IAuditableEntity
         Student student,
         TutorialType type,
         string subject,
-        List<Period> periods,
+        ICollection<Period> periods,
         string justification)
     {
         Request request = new(
             student.Id,
             student.Name,
-            student.CurrentEnrolment?.Grade ?? Core.Enums.Grade.Empty,
+            student.CurrentEnrolment?.Grade ?? Grade.Empty,
             student.CurrentEnrolment?.SchoolName ?? string.Empty,
             type,
             subject,
-            periods.Select(period => period.Id).ToList(),
+            [.. periods.Select(period => period.Id)],
             justification);
 
         request.RaiseDomainEvent(new TutorialRequestCreatedDomainEvent(new(), request.Id));

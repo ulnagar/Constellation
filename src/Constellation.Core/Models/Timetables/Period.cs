@@ -1,15 +1,17 @@
-﻿#nullable enable
-namespace Constellation.Core.Models.Timetables;
+﻿namespace Constellation.Core.Models.Timetables;
 
 using Constellation.Core.Models.Timetables.ValueObjects;
 using Enums;
 using Identifiers;
 using Primitives;
 using System;
+using System.Globalization;
 
 public sealed class Period : AggregateRoot, IAuditableEntity
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Period() { } // Required by EF Core
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private Period(
         Timetable timetable,
@@ -51,7 +53,7 @@ public sealed class Period : AggregateRoot, IAuditableEntity
     public TimeSpan StartTime { get; private set; }
     public TimeSpan EndTime { get; private set; }
     public int Duration => (int)EndTime.Subtract(StartTime).TotalMinutes;
-    public string SortOrder => $"{Timetable.Code}.{Week.Value.ToString()}.{Day.Value.ToString().PadLeft(2, '0')}.{StartTime:c}";
+    public string SortOrder => $"{Timetable.Code}.{Week.Value.ToString(CultureInfo.CurrentCulture)}.{Day.Value.ToString(CultureInfo.CurrentCulture).PadLeft(2, '0')}.{StartTime:c}";
 
     public string? CreatedBy { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }

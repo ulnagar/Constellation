@@ -10,8 +10,8 @@ public interface IEnrolmentParentRepository
     Task<List<EnrolmentParent>> GetByUserId(Guid userId, CancellationToken cancellationToken = default);
     Task<List<EnrolmentParent>> GetByEmail(EmailAddress email, CancellationToken cancellationToken = default);
 
-    Task<List<EnrolmentParent>> GetListFromIds(List<EnrolmentParentId> parentIds, CancellationToken cancellationToken = default);
-    Task<List<EnrolmentParent>> GetListFromEmails(List<string> emails, CancellationToken cancellationToken = default);
+    Task<List<EnrolmentParent>> GetListFromIds(ICollection<EnrolmentParentId> parentIds, CancellationToken cancellationToken = default);
+    Task<List<EnrolmentParent>> GetListFromEmails(ICollection<string> emails, CancellationToken cancellationToken = default);
 
     void Insert(EnrolmentParent parent);
     void Remove(EnrolmentParent parent);

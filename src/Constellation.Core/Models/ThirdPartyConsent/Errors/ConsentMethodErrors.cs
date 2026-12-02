@@ -4,7 +4,7 @@ using Constellation.Core.Shared;
 
 public static class ConsentMethodErrors
 {
-    public static Error ValueEmpty = new(
+    public static readonly Error ValueEmpty = new(
         "Consent.ConsentMethod.ValueEmpty",
         "A valid value must be provided for the Consent Method");
 }

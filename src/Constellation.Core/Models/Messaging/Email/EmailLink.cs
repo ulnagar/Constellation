@@ -6,7 +6,9 @@ using System.Text;
 
 public sealed class EmailLink
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private EmailLink() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private EmailLink(
         EmailId emailId,
@@ -21,7 +23,7 @@ public sealed class EmailLink
     public byte[] UrlHash { get; private set; }
     public string DestinationUrl { get; private set; }
 
-    public int ClickCount { get; set; } = 0;
+    public int ClickCount { get; set; }
     public DateTimeOffset? FirstClickedAt { get; set; }
     public DateTimeOffset? LastClickedAt { get; set; }
 

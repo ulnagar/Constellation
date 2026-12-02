@@ -49,5 +49,5 @@ internal sealed class TrainingModuleRepository
                     assignee.StaffId == staffId))
             .ToListAsync(cancellationToken);
 
-    public void Insert(TrainingModule module) => _context.Set<TrainingModule>().Add(module);
+    public void Insert(TrainingModule trainingModule) => _context.Set<TrainingModule>().Add(trainingModule);
 }

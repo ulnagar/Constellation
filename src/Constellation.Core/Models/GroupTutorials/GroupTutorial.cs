@@ -37,7 +37,7 @@ public sealed class GroupTutorial : AggregateRoot, IAuditableEntity
     public IReadOnlyCollection<TutorialTeacher> Teachers => _teachers;
     public IReadOnlyCollection<TutorialEnrolment> Enrolments => _enrolments;
     public IReadOnlyCollection<TutorialEnrolment> CurrentEnrolments =>
-        GetActiveEnrolmentsForDate(DateOnly.FromDateTime(DateTime.Today));
+        [.. GetActiveEnrolmentsForDate(DateOnly.FromDateTime(DateTime.Today))];
     public IReadOnlyCollection<TutorialRoll> Rolls => _rolls;
 
     public string? CreatedBy { get; set; }
@@ -64,13 +64,14 @@ public sealed class GroupTutorial : AggregateRoot, IAuditableEntity
         EndDate = endDate;
     }
 
-    public List<TutorialEnrolment> GetActiveEnrolmentsForDate(DateOnly date) =>
-        _enrolments
+    public ICollection<TutorialEnrolment> GetActiveEnrolmentsForDate(DateOnly date) =>
+    [
+        .. _enrolments
             .Where(member =>
                 !member.IsDeleted &&
                 member.EffectiveFrom <= date &&
                 (!member.EffectiveTo.HasValue || member.EffectiveTo.Value >= date))
-            .ToList();
+    ];
 
     public Result<TutorialTeacher> AddTeacher(StaffMember teacher, DateOnly? effectiveTo = null)
     {

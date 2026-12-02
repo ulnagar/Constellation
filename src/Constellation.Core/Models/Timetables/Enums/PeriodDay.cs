@@ -17,7 +17,9 @@ public class PeriodDay : IntEnumeration<PeriodDay>, IComparable<PeriodDay>
     /// <summary>
     /// Do not use. For serialization purposes only.
     /// </summary>
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private PeriodDay() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private PeriodDay(int value, string name, string abbreviation)
         : base(value, name)
@@ -43,6 +45,6 @@ public class PeriodDay : IntEnumeration<PeriodDay>, IComparable<PeriodDay>
             .Select(entry => entry.Value)
             .Where(entry => entry.Value > 0);
 
-    public int CompareTo(PeriodDay other) =>
-        Value.CompareTo(other.Value);
+    public int CompareTo(PeriodDay? other) =>
+        Value.CompareTo(other?.Value);
 }

@@ -5,7 +5,7 @@ using Shared;
 
 public static class AssessmentSubmissionErrors
 {
-    public static Func<SubmissionId, Error> NotFound = id => new(
+    public static readonly Func<SubmissionId, Error> NotFound = id => new(
         "Assessment.Submission.NotFound",
         $"An Assessment Submission with the Id '{id}' could not be found");
 

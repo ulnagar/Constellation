@@ -16,7 +16,9 @@ public sealed class EmailRecipient : ValueObject<EmailRecipient, string>, IValue
     public static readonly EmailRecipient InfoTechTeam = new("Aurora College IT Support", "auroracollegeitsupport@det.nsw.edu.au");
     public static readonly EmailRecipient NoReply = new("Aurora College", "noreply@aurora.nsw.edu.au");
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private EmailRecipient() {} // Required by EF Core
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private EmailRecipient(string name, string email)
     {
@@ -43,8 +45,13 @@ public sealed class EmailRecipient : ValueObject<EmailRecipient, string>, IValue
     public string Name { get; private set; }
     public string Email => Value;
 
+    /// <summary>
+    /// Returns NoReply if the email address is not found in the enumerations.
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
     public static EmailRecipient FromValue(string value) =>
-        _enumerations.GetValueOrDefault(value);
+        _enumerations.GetValueOrDefault(value, NoReply);
 
     private static Dictionary<string, EmailRecipient> CreateEnumerations()
     {

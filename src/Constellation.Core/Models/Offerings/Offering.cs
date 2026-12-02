@@ -18,11 +18,13 @@ using ValueObjects;
 
 public sealed class Offering : AggregateRoot
 {
-    private readonly List<Resource> _resources = new();
-    private readonly List<Session> _sessions = new();
-    private readonly List<TeacherAssignment> _teachers = new();
+    private readonly List<Resource> _resources = [];
+    private readonly List<Session> _sessions = [];
+    private readonly List<TeacherAssignment> _teachers = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Offering() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public Offering(
         OfferingName name, 
@@ -76,7 +78,7 @@ public sealed class Offering : AggregateRoot
             assignment.StaffId == staffId && 
             assignment.Type == type && 
             !assignment.IsDeleted))
-            return Result.Failure(OfferingErrors.AddTeacher.AlreadyExists);
+            return Result.Failure(OfferingErrors.AddTeacherAlreadyExists);
 
         TeacherAssignment assignment = new TeacherAssignment(
             Id, 
@@ -103,7 +105,7 @@ public sealed class Offering : AggregateRoot
             !assignment.IsDeleted);
 
         if (assignment is null)
-            return Result.Failure(OfferingErrors.RemoveTeacher.NotFound);
+            return Result.Failure(OfferingErrors.RemoveTeacherNotFound);
 
         assignment.Delete();
 
@@ -119,7 +121,7 @@ public sealed class Offering : AggregateRoot
         PeriodId periodId)
     {
         if (_sessions.Any(session => session.PeriodId == periodId && !session.IsDeleted))
-            return Result.Failure(OfferingErrors.AddSession.AlreadyExists);
+            return Result.Failure(OfferingErrors.AddSessionAlreadyExists);
 
         Session session = new Session(
             Id,
@@ -135,7 +137,7 @@ public sealed class Offering : AggregateRoot
         Session? session = _sessions.FirstOrDefault(session => session.Id == sessionId);
 
         if (session is null)
-            return Result.Failure(OfferingErrors.RemoveSession.NotFound);
+            return Result.Failure(OfferingErrors.RemoveSessionNotFound);
 
         session.Delete();
 
@@ -149,6 +151,14 @@ public sealed class Offering : AggregateRoot
             session.Delete();
         }
     }
+
+    public Result AddResource(
+        ResourceType? type,
+        string resourceId,
+        string name,
+        Uri url,
+        string? additional = null) =>
+        AddResource(type, resourceId, name, url.AbsoluteUri, additional);
 
     public Result AddResource(
         ResourceType? type,

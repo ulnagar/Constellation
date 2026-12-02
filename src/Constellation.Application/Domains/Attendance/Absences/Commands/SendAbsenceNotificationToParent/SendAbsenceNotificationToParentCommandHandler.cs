@@ -4,9 +4,9 @@ using Constellation.Application.Abstractions.Messaging;
 using Constellation.Application.Interfaces.Services;
 using Constellation.Core.Abstractions.Clock;
 using Constellation.Core.Abstractions.Repositories;
-using Constellation.Core.Errors;
 using Constellation.Core.Models.Absences;
 using Constellation.Core.Models.Absences.Enums;
+using Constellation.Core.Models.Absences.Errors;
 using Constellation.Core.Models.Absences.Identifiers;
 using Constellation.Core.Models.Families;
 using Constellation.Core.Models.Offerings;
@@ -71,7 +71,7 @@ internal sealed class SendAbsenceNotificationToParentCommandHandler
         if (request.AbsenceIds.Count == 0)
         {
             _logger.Warning("{jobId}: No absences defined to send notifications for.", request.JobId);
-            return Result.Failure(IntegrationErrors.Absences.Notifications.Parents.NoAbsencesDetected);
+            return Result.Failure(AbsenceIntegrationErrors.NoAbsencesDetected);
         }
 
         Student? student = await _studentRepository.GetById(request.StudentId, cancellationToken);
@@ -98,7 +98,7 @@ internal sealed class SendAbsenceNotificationToParentCommandHandler
                 .ForContext(nameof(request.AbsenceIds), request.AbsenceIds)
                 .Warning("{jobId}: Could not find any valid absences from Ids provided", request.JobId);
 
-            return Result.Failure(IntegrationErrors.Absences.Notifications.Parents.NoAbsencesDetected);
+            return Result.Failure(AbsenceIntegrationErrors.NoAbsencesDetected);
         }
 
         List<AbsenceEntry> absenceEntries = [];

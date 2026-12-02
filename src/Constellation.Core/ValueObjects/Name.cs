@@ -7,7 +7,10 @@ using System;
 
 public sealed class Name : ValueObject, IComparable, IEquatable<Name>
 {
+
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Name() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private Name(string firstName, string preferredName, string lastName)
     {
@@ -56,7 +59,7 @@ public sealed class Name : ValueObject, IComparable, IEquatable<Name>
             preferredName.Trim(),
             lastName.Trim());
     }
-    
+
     public string FirstName { get; }
     public string PreferredName { get; }
     public string LastName { get; }
@@ -104,4 +107,22 @@ public sealed class Name : ValueObject, IComparable, IEquatable<Name>
 
     public override int GetHashCode() => 
         HashCode.Combine(base.GetHashCode(), FirstName, PreferredName, LastName);
+
+    public static bool operator ==(Name? left, Name? right) =>
+        Equals(left, right);
+
+    public static bool operator !=(Name? left, Name? right) =>
+        !Equals(left, right);
+
+    public static bool operator <(Name? left, Name? right) =>
+        left is null ? right is not null : left.CompareTo(right) < 0;
+
+    public static bool operator >(Name? left, Name? right) =>
+        left is not null && left.CompareTo(right) > 0;
+
+    public static bool operator <=(Name? left, Name? right) =>
+        left is null || left.CompareTo(right) <= 0;
+
+    public static bool operator >=(Name? left, Name? right) =>
+        left is null || left.CompareTo(right) >= 0;
 }

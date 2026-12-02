@@ -50,20 +50,20 @@ internal sealed class UpdateOfferingCommandHandler
         {
             _logger
                 .ForContext(nameof(UpdateOfferingCommand), request, true)
-                .ForContext(nameof(Error), OfferingErrors.Validation.StartDateAfterEndDate, true)
+                .ForContext(nameof(Error), OfferingErrors.OfferingValidationErrors.StartDateAfterEndDate, true)
                 .Warning("Failed to update Offering");
 
-            return Result.Failure(OfferingErrors.Validation.StartDateAfterEndDate);
+            return Result.Failure(OfferingErrors.OfferingValidationErrors.StartDateAfterEndDate);
         }
 
         if (request.EndDate < _dateTime.Today)
         {
             _logger
                 .ForContext(nameof(UpdateOfferingCommand), request, true)
-                .ForContext(nameof(Error), OfferingErrors.Validation.EndDateInPast, true)
+                .ForContext(nameof(Error), OfferingErrors.OfferingValidationErrors.EndDateInPast, true)
                 .Warning("Failed to update Offering");
 
-            return Result.Failure<OfferingId>(OfferingErrors.Validation.EndDateInPast);
+            return Result.Failure<OfferingId>(OfferingErrors.OfferingValidationErrors.EndDateInPast);
         }
 
         offering.Update(request.StartDate, request.EndDate);

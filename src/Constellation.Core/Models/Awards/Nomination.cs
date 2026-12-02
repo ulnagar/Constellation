@@ -14,6 +14,12 @@ using System;
 
 public abstract class Nomination : IFullyAuditableEntity
 {
+    protected Nomination(
+        AwardType awardType)
+    {
+        AwardType = awardType;
+    }
+
     public AwardNominationId Id { get; protected set; }
     public AwardNominationPeriodId PeriodId { get; protected set; }
     public StudentId StudentId { get; protected set; }
@@ -47,11 +53,11 @@ public sealed class FirstInSubjectNomination : Nomination
         CourseId courseId, 
         Grade grade,
         string courseName)
+    : base(AwardType.FirstInSubject)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.FirstInSubject;
 
         CourseId = courseId;
         Grade = grade;
@@ -104,11 +110,11 @@ public sealed class FirstInSubjectMathematicsNomination : Nomination
         CourseId courseId,
         Grade grade,
         string courseName)
+    : base(AwardType.FirstInSubjectMathematics)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.FirstInSubjectMathematics;
 
         CourseId = courseId;
         Grade = grade;
@@ -161,11 +167,11 @@ public sealed class FirstInSubjectScienceTechnologyNomination : Nomination
         CourseId courseId,
         Grade grade,
         string courseName)
+    : base(AwardType.FirstInSubjectScienceTechnology)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.FirstInSubjectScienceTechnology;
 
         CourseId = courseId;
         Grade = grade;
@@ -219,11 +225,11 @@ public sealed class AcademicExcellenceNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicExcellence)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicExcellence;
 
         CourseId = courseId;
         CourseName = courseName;
@@ -279,11 +285,11 @@ public sealed class AcademicExcellenceMathematicsNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicAchievementMathematics)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicExcellenceMathematics;
 
         CourseId = courseId;
         CourseName = courseName;
@@ -339,11 +345,11 @@ public sealed class AcademicExcellenceScienceTechnologyNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicExcellenceScienceTechnology)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicExcellenceScienceTechnology;
 
         CourseId = courseId;
         CourseName = courseName;
@@ -399,12 +405,12 @@ public sealed class AcademicAchievementNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicAchievement)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicAchievement;
-
+        
         CourseId = courseId;
         CourseName = courseName;
         OfferingId = offeringId;
@@ -458,11 +464,11 @@ public sealed class AcademicAchievementMathematicsNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicAchievementMathematics)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicAchievementMathematics;
 
         CourseId = courseId;
         CourseName = courseName;
@@ -517,11 +523,11 @@ public sealed class AcademicAchievementScienceTechnologyNomination : Nomination
         string courseName,
         OfferingId offeringId,
         string className)
+    : base(AwardType.AcademicAchievementScienceTechnology)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.AcademicAchievementScienceTechnology;
 
         CourseId = courseId;
         CourseName = courseName;
@@ -572,11 +578,11 @@ public sealed class PrincipalsAwardNomination : Nomination
     private PrincipalsAwardNomination(
         AwardNominationPeriodId periodId,
         StudentId studentId)
+    : base(AwardType.PrincipalsAward)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.PrincipalsAward;
     }
 
     public static Result<Nomination> Create(
@@ -604,11 +610,11 @@ public sealed class GalaxyMedalNomination : Nomination
     private GalaxyMedalNomination(
         AwardNominationPeriodId periodId,
         StudentId studentId)
+    : base(AwardType.GalaxyMedal)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.GalaxyMedal;
     }
 
     public static Result<Nomination> Create(
@@ -636,11 +642,11 @@ public sealed class UniversalAchieverNomination : Nomination
     private UniversalAchieverNomination(
         AwardNominationPeriodId periodId,
         StudentId studentId)
+    : base(AwardType.UniversalAchiever)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.UniversalAchiever;
     }
 
     public static Result<Nomination> Create(
@@ -667,11 +673,11 @@ public sealed class CitizenshipNomination : Nomination
     private CitizenshipNomination(
         AwardNominationPeriodId periodId,
         StudentId studentId)
+    : base(AwardType.Citizenship)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.Citizenship;
     }
 
     public static Result<Nomination> Create(
@@ -698,11 +704,11 @@ public sealed class DeadlyDifferenceNomination : Nomination
     private DeadlyDifferenceNomination(
         AwardNominationPeriodId periodId,
         StudentId studentId)
+    : base(AwardType.DeadlyDifference)
     {
         Id = new();
         PeriodId = periodId;
         StudentId = studentId;
-        AwardType = AwardType.DeadlyDifference;
     }
 
     public static Result<Nomination> Create(

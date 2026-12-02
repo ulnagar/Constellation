@@ -8,25 +8,25 @@ public sealed class AbsenceSource : StringEnumeration<AbsenceSource>, IEquatable
     public static readonly AbsenceSource Offering = new("Offering", "Class");
     public static readonly AbsenceSource Tutorial = new("Tutorial", "Tutorial");
 
-    public AbsenceSource(string value, string name) 
+    private AbsenceSource(string value, string name) 
         : base(value, name) { }
 
     public override string ToString() => Name;
 
-    public static implicit operator string(AbsenceSource value) =>
+    public static implicit operator string(AbsenceSource? value) =>
         value is null ? string.Empty : value.Name;
 
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (ReferenceEquals(this, obj)) return true;
         if (obj?.GetType() != GetType()) return false;
         
-        AbsenceType other = obj as AbsenceType;
+        AbsenceType? other = obj as AbsenceType;
 
         return Value == other?.Value && Name == other.Name;
     }
 
-    public bool Equals(AbsenceSource other)
+    public bool Equals(AbsenceSource? other)
     {
         if (other is null) return false;
         if (ReferenceEquals(this, other)) return true;
@@ -37,7 +37,7 @@ public sealed class AbsenceSource : StringEnumeration<AbsenceSource>, IEquatable
 
     public override int GetHashCode() => Value.GetHashCode(StringComparison.InvariantCultureIgnoreCase) ^ Name.GetHashCode(StringComparison.InvariantCultureIgnoreCase);
 
-    public static bool operator ==(AbsenceSource obj1, AbsenceSource obj2)
+    public static bool operator ==(AbsenceSource? obj1, AbsenceSource? obj2)
     {
         if (ReferenceEquals(obj1, obj2))
             return true;

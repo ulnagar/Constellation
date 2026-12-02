@@ -9,6 +9,14 @@ using System;
 
 public abstract class Cover : AggregateRoot, IAuditableEntity
 {
+    protected Cover(
+        CoverTeacherType type,
+        string teacherId)
+    {
+        TeacherType = type;
+        TeacherId = teacherId;
+    }
+
     public CoverId Id { get; protected init; }
     public OfferingId OfferingId { get; protected init; }
     public DateOnly StartDate { get; protected set; }

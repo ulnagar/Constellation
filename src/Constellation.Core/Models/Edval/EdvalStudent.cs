@@ -1,50 +1,35 @@
 ﻿namespace Constellation.Core.Models.Edval;
 
-using Constellation.Core.Models.Edval.Enums;
 using System;
 using System.Text.Json.Serialization;
 
 public sealed class EdvalStudent
 {
-    [JsonPropertyName("StudentId")]
-    public string StudentId { get; set; }
+    [JsonPropertyName("StudentId")] public string StudentId { get; init; } = string.Empty;
 
-    [JsonPropertyName("FirstName")]
-    public string FirstName { get; set; }
+    [JsonPropertyName("FirstName")] public string FirstName { get; init; } = string.Empty;
 
-    [JsonPropertyName("Surname")]
-    public string LastName { get; set; }
+    [JsonPropertyName("Surname")] public string LastName { get; init; } = string.Empty;
 
-    [JsonPropertyName("PreferredName")]
-    public string PreferredName { get; set; }
+    [JsonPropertyName("PreferredName")] public string PreferredName { get; init; } = string.Empty;
 
-    [JsonPropertyName("Form")]
-    public string Grade { get; set; }
+    [JsonPropertyName("Form")] public string Grade { get; init; } = string.Empty;
 
-    [JsonPropertyName("RollGroup")]
-    public string RollGroup { get; set; }
+    [JsonPropertyName("RollGroup")] public string RollGroup { get; init; } = string.Empty;
 
-    [JsonPropertyName("House")]
-    public string House { get; set; }
+    [JsonPropertyName("House")] public string House { get; init; } = string.Empty;
 
-    [JsonPropertyName("Gender")]
-    public string Gender { get; set; }
+    [JsonPropertyName("Gender")] public string Gender { get; init; } = string.Empty;
 
-    [JsonPropertyName("StatewideId")]
-    public string StudentReference { get; set; }
+    [JsonPropertyName("StatewideId")] public string StudentReference { get; init; } = string.Empty;
 
-    [JsonPropertyName("Email")]
-    public string EmailAddress { get; set; }
+    [JsonPropertyName("Email")] public string EmailAddress { get; init; } = string.Empty;
 
-    [JsonPropertyName("Phone")]
-    public string PhoneNumber { get; set; }
+    [JsonPropertyName("Phone")] public string PhoneNumber { get; init; } = string.Empty;
 
-    [JsonPropertyName("Guid")]
-    public string UniqueId { get; set; }
+    [JsonPropertyName("Guid")] public string UniqueId { get; init; } = string.Empty;
 
-    [JsonPropertyName("StartDate")]
-    public DateTime StartDate { get; set; }
+    [JsonPropertyName("StartDate")] public DateTime StartDate { get; init; }
 
-    [JsonPropertyName("EndDate")]
-    public DateTime EndDate { get; set; }
+    [JsonPropertyName("EndDate")] public DateTime EndDate { get; init; }
 }

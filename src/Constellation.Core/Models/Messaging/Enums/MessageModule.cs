@@ -35,5 +35,7 @@ public sealed class MessageModule : StringEnumeration<MessageModule>
     private MessageModule(string value)
         : base(value, value) { }
     
+    public override string ToString() => Value;
+
     public static implicit operator string(MessageModule module) => module.Value;
 }

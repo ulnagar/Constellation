@@ -14,7 +14,7 @@ public sealed class AppUser : IdentityUser<Guid>
     private readonly List<AppUserLoginAttempt> _logins = [];
     private readonly List<AppUserLink> _links = [];
 
-    public Name Name { get; set; }
+    public required Name Name { get; set; }
 
     public bool IsSchoolContact => _links.Any(link => !link.IsDeleted && link.Type == LinkType.Contact);
     public bool IsStaffMember => _links.Any(link => !link.IsDeleted && link.Type == LinkType.Staff);
@@ -24,7 +24,7 @@ public sealed class AppUser : IdentityUser<Guid>
 
     public IReadOnlyList<AppUserLoginAttempt> Logins => _logins.AsReadOnly();
     public IReadOnlyList<AppUserLink> Links => _links.AsReadOnly();
-    public ICollection<AppUserPasskey> PasskeyCredentials { get; set; } = [];
+    public ICollection<AppUserPasskey> PasskeyCredentials { get; init; } = [];
 
     public void AddLogin(DateTime dateTime, LoginStatus status) 
         => _logins.Add(new(Id, dateTime, status));

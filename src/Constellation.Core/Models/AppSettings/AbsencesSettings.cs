@@ -29,9 +29,9 @@ public sealed class AbsencesSettings
     public string ContactTitle { get; private set; } = string.Empty;
     public string ContactEmail { get; private set; } = string.Empty;
 
-    public List<AbsenceReason> DiscountedWholeReasons => _discountedWholeReasons;
-    public List<AbsenceReason> DiscountedPartialReasons => _discountedPartialReasons;
-    public List<StaffMemberLink> RollMarkingReportRecipients => _rollMarkingReportRecipients;
+    public IReadOnlyList<AbsenceReason> DiscountedWholeReasons => _discountedWholeReasons;
+    public IReadOnlyList<AbsenceReason> DiscountedPartialReasons => _discountedPartialReasons;
+    public IReadOnlyList<StaffMemberLink> RollMarkingReportRecipients => _rollMarkingReportRecipients;
 
     public void AddWholeReason(AbsenceReason reason)
     {
@@ -59,7 +59,7 @@ public sealed class AbsencesSettings
     public void RemovePartialReason(AbsenceReason reason) =>
         _discountedPartialReasons.Remove(reason);
 
-    public void AddReportRecipient(StaffId staffId, List<Grade> grades)
+    public void AddReportRecipient(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _rollMarkingReportRecipients.FirstOrDefault(entry => entry.StaffId == staffId);
 
@@ -71,11 +71,11 @@ public sealed class AbsencesSettings
             return;
         }
 
-        StaffMemberLink newEntry = new(staffId, grades);
+        StaffMemberLink newEntry = new(staffId, [.. grades]);
         _rollMarkingReportRecipients.Add(newEntry);
     }
 
-    public void RemoveReportRecipient(StaffId staffId, List<Grade> grades)
+    public void RemoveReportRecipient(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _rollMarkingReportRecipients.FirstOrDefault(entry => entry.StaffId == staffId);
 

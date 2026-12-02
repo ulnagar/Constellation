@@ -30,7 +30,9 @@ public sealed class AttendancePlan : AggregateRoot, IFullyAuditableEntity
     private readonly List<AttendancePlanFreePeriod> _freePeriods = new();
     private readonly List<AttendancePlanNote> _notes = new();
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private AttendancePlan() { } // Required for EF Core
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private AttendancePlan(
         Student student)
@@ -80,7 +82,7 @@ public sealed class AttendancePlan : AggregateRoot, IFullyAuditableEntity
     }
 
     public Result AddPeriods(
-        List<Period> periods,
+        ICollection<Period> periods,
         Offering offering,
         Course course)
     {
@@ -102,7 +104,7 @@ public sealed class AttendancePlan : AggregateRoot, IFullyAuditableEntity
     }
 
     public Result UpdatePeriods(
-        List<(AttendancePlanPeriodId Id, TimeOnly EntryTime, TimeOnly ExitTime)> periods,
+        ICollection<(AttendancePlanPeriodId Id, TimeOnly EntryTime, TimeOnly ExitTime)> periods,
         ICurrentUserService currentUserService,
         IDateTimeProvider dateTime)
     {
@@ -153,25 +155,20 @@ public sealed class AttendancePlan : AggregateRoot, IFullyAuditableEntity
         return Result.Success();
     }
 
-    public void AddMissedLessons(List<(string Subject, double TotalMinutes, double MissedMinutes)> missedLessons)
+    public void AddMissedLessons(ICollection<(string Subject, double TotalMinutes, double MissedMinutes)> missedLessons)
     {
         _missedLessons.Clear();
 
         foreach ((string Subject, double TotalMinutes, double MissedMinutes) missedLesson in missedLessons)
-        {
             _missedLessons.Add(new(missedLesson.Subject, missedLesson.TotalMinutes, missedLesson.MissedMinutes));
-        }
     }
 
-    public void AddFreePeriods(List<(PeriodWeek Week, PeriodDay Day, string Period, double Minutes, string Activity)> freePeriods)
+    public void AddFreePeriods(ICollection<(PeriodWeek Week, PeriodDay Day, string Period, double Minutes, string Activity)> freePeriods)
     {
         _freePeriods.Clear();
 
         foreach ((PeriodWeek Week, PeriodDay Day, string Period, double Minutes, string Activity) freePeriod in freePeriods)
-        {
             _freePeriods.Add(new(freePeriod.Week, freePeriod.Day, freePeriod.Period, freePeriod.Minutes, freePeriod.Activity));
-        }
-
     }
     
     private Result UpdateStatus(AttendancePlanStatus newStatus)

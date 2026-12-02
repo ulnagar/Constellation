@@ -32,6 +32,6 @@ public class PeriodWeek : IntEnumeration<PeriodWeek>, IComparable<PeriodWeek>
             .Select(entry => entry.Value)
             .Where(entry => entry.Value > 0);
 
-    public int CompareTo(PeriodWeek other) => 
-        Value.CompareTo(other.Value);
+    public int CompareTo(PeriodWeek? other) => 
+        Value.CompareTo(other?.Value);
 }

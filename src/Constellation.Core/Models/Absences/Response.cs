@@ -33,9 +33,9 @@ public class Response
     public string From { get; private set; }
     public string Explanation { get; private set; }
     public ResponseVerificationStatus VerificationStatus { get; private set; }
-    public string Verifier { get; private set; }
+    public string Verifier { get; private set; } = string.Empty;
     public DateTime? VerifiedAt { get; private set; }
-    public string VerificationComment { get; private set; }
+    public string VerificationComment { get; private set; } = string.Empty;
     public bool Forwarded { get; private set; }
 
     public static Response Create(

@@ -16,6 +16,18 @@ public sealed class MessageSender : ValueObject
     public string Destination { get; private set; } = string.Empty;
 
 
+    public static MessageSender FromEmailRecipient(EmailRecipient recipient) =>
+        new(recipient.Name, recipient.Email);
+
+    public static MessageSender FromSmsRecipient(SmsRecipient recipient) =>
+        new(recipient.Name, recipient.Number);
+
+    public static EmailRecipient ToEmailRecipient(MessageSender sender) =>
+        EmailRecipient.Create(sender.Name, sender.Destination).Value;
+
+    public static SmsRecipient ToSmsRecipient(MessageSender sender) =>
+        SmsRecipient.Create(sender.Name, sender.Destination).Value;
+
     // Implicit conversion from EmailRecipient — replaces the From() factory method
     public static implicit operator MessageSender(EmailRecipient recipient) =>
         new(recipient.Name, recipient.Email);

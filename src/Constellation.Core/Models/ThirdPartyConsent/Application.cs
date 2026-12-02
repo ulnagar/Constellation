@@ -1,5 +1,4 @@
-﻿#nullable enable
-namespace Constellation.Core.Models.ThirdPartyConsent;
+﻿namespace Constellation.Core.Models.ThirdPartyConsent;
 
 using Constellation.Core.Models.Students.Identifiers;
 using Primitives;
@@ -11,8 +10,8 @@ using ApplicationId = Identifiers.ApplicationId;
 
 public sealed class Application : AggregateRoot, IAuditableEntity
 {
-    private readonly List<Consent> _consents = new();
-    private readonly List<ConsentRequirement> _requirements = new();
+    private readonly List<Consent> _consents = [];
+    private readonly List<ConsentRequirement> _requirements = [];
 
     private Application() // Required by EF Core
     { } 
@@ -38,13 +37,13 @@ public sealed class Application : AggregateRoot, IAuditableEntity
     public ApplicationId Id { get; private set; } = new();
     public string Name { get; private set; } = string.Empty;
     public string Purpose { get; private set; } = string.Empty;
-    public string[] InformationCollected { get; private set; } = Array.Empty<string>();
+    public string[] InformationCollected { get; private set; } = [];
     public string StoredCountry { get; private set; } = string.Empty;
-    public string[] SharedWith { get; private set; } = Array.Empty<string>();
+    public string[] SharedWith { get; private set; } = [];
     public bool ConsentRequired { get; private set; }
     public string ApplicationLink { get; private set; } = string.Empty;
-    public IReadOnlyList<Consent> Consents => _consents.ToList();
-    public IReadOnlyList<ConsentRequirement> Requirements => _requirements.ToList();
+    public IReadOnlyList<Consent> Consents => [.. _consents];
+    public IReadOnlyList<ConsentRequirement> Requirements => [.. _requirements];
 
     public string? CreatedBy { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; }
@@ -95,19 +94,23 @@ public sealed class Application : AggregateRoot, IAuditableEntity
         return Result.Success();
     }
     
-    public List<Consent?> GetActiveConsents()
+    public IReadOnlyList<Consent?> GetActiveConsents()
     {
-        List<StudentId> studentIds = _consents
-            .Select(consent => consent.StudentId)
-            .Distinct()
-            .ToList();
+        List<StudentId> studentIds =
+        [
+            .. _consents
+                .Select(consent => consent.StudentId)
+                .Distinct()
+        ];
         
-        return studentIds
-            .Select(studentId => 
-                _consents
-                    .Where(consent => consent.StudentId == studentId)
-                    .MaxBy(consent => consent.ProvidedAt))
-            .ToList();
+        return
+        [
+            .. studentIds
+                .Select(studentId =>
+                    _consents
+                        .Where(consent => consent.StudentId == studentId)
+                        .MaxBy(consent => consent.ProvidedAt))
+        ];
     }
 
     public void AddConsentResponse(Consent consent) => _consents.Add(consent);

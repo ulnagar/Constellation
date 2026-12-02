@@ -15,7 +15,9 @@ public sealed class EmailMessage : IHasCreatedAt
     private readonly List<EmailTrackingEvent> _events = [];
     private readonly List<EmailLink> _links = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private EmailMessage() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public EmailMessage(
         MessageModule sendingModule,

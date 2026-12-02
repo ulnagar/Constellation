@@ -14,7 +14,9 @@ public sealed class EnrolmentPeriod
     /// <summary>
     /// DO NOT USE. EF Core only.
     /// </summary>
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private EnrolmentPeriod() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private EnrolmentPeriod(
         string label,
@@ -165,10 +167,7 @@ public sealed class EnrolmentPeriod
     }
 
     public void RemoveCourse(EnrolmentCourse course)
-    {
-        if (_courses.Contains(course))
-            _courses.Remove(course);
-    }
+        => _courses.Remove(course);
 
     public void Archive() => IsArchived = true;
 }

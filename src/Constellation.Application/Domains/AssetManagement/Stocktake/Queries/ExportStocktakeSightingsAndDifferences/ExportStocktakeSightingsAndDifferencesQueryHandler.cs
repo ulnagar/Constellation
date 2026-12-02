@@ -83,7 +83,7 @@ internal sealed class ExportStocktakeSightingsAndDifferencesQueryHandler
 
         if (items.Count == 0)
         {
-            return Result.Failure<FileDto>(IntegrationErrors.Exports.NoItemsToInclude);
+            return Result.Failure<FileDto>(ExportIntegrationErrors.NoItemsToInclude);
         }
 
         MemoryStream stream = await _excelService.CreateStocktakeSightingsReport(items, cancellationToken);

@@ -5,7 +5,9 @@ using Timetables.Enums;
 
 public sealed class AttendancePlanSciencePracLesson
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private AttendancePlanSciencePracLesson() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     
     internal AttendancePlanSciencePracLesson(
         PeriodWeek week,

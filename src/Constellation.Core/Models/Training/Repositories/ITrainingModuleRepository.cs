@@ -13,5 +13,5 @@ public interface ITrainingModuleRepository
     Task<TrainingModule?> GetModuleById(TrainingModuleId moduleId, CancellationToken cancellationToken = default);
     Task<List<TrainingModule>> GetModulesByAssignee(StaffId staffId, CancellationToken cancellationToken = default);
     
-    void Insert(TrainingModule module);
+    void Insert(TrainingModule trainingModule);
 }

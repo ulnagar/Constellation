@@ -13,6 +13,7 @@ public sealed class ClassCover : Cover
         DateOnly endDate,
         CoverTeacherType teacherType,
         string teacherId)
+        : base(teacherType, teacherId)
     {
         Id = new();
         OfferingId = offeringId;

@@ -1,30 +1,25 @@
 ﻿namespace Constellation.Core.Models.Edval;
 
-using Constellation.Core.Models.Edval.Enums;
 using System.Text.Json.Serialization;
 
 public sealed class EdvalTeacher
 {
-    public string TeacherId { get; set; }
-    public string TeacherCode { get; set; }
-    public string Title { get; set; }
-    public string FirstName { get; set; }
+    public string TeacherId { get; init; } = string.Empty;
+    public string TeacherCode { get; init; } = string.Empty;
+    public string Title { get; init; } = string.Empty;
+    public string FirstName { get; init; } = string.Empty;
 
-    [JsonPropertyName("Surname")]
-    public string LastName { get; set; }
-    public string PreferredName { get; set; }
-    public string DisplayName { get; set; }
-    public string Faculty { get; set; }
-    public string StaffType { get; set; }
-    public string Gender { get; set; }
-    public string DaysAvailable { get; set; }
+    [JsonPropertyName("Surname")] public string LastName { get; init; } = string.Empty;
+    public string PreferredName { get; init; } = string.Empty;
+    public string DisplayName { get; init; } = string.Empty;
+    public string Faculty { get; init; } = string.Empty;
+    public string StaffType { get; init; } = string.Empty;
+    public string Gender { get; init; } = string.Empty;
+    public string DaysAvailable { get; init; } = string.Empty;
 
-    [JsonPropertyName("Email")]
-    public string EmailAddress { get; set; }
+    [JsonPropertyName("Email")] public string EmailAddress { get; init; } = string.Empty;
 
-    [JsonPropertyName("Phone")]
-    public string PhoneNumber { get; set; }
+    [JsonPropertyName("Phone")] public string PhoneNumber { get; init; } = string.Empty;
 
-    [JsonPropertyName("Guid")]
-    public string UniqueId { get; set; }
+    [JsonPropertyName("Guid")] public string UniqueId { get; init; } = string.Empty;
 }

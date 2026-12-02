@@ -10,7 +10,9 @@ public sealed class Casual : AggregateRoot, IAuditableEntity
     /// <summary>
     /// For EF Core Use Only
     /// </summary>
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Casual() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private Casual(
         Name name,
@@ -26,7 +28,7 @@ public sealed class Casual : AggregateRoot, IAuditableEntity
     public CasualId Id { get; private set; }
     public Name Name { get; private set; }
     public EmailAddress EmailAddress { get; private set; }
-    public string EdvalTeacherId { get; private set; }
+    public string? EdvalTeacherId { get; private set; }
     public SchoolCode SchoolCode { get; private set; }
 
     public string? CreatedBy { get; set; }

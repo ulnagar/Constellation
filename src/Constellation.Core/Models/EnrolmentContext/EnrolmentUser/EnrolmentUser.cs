@@ -15,10 +15,12 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
     private readonly List<EnrolmentUserLoginAttempt> _logins = [];
 
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     public EnrolmentUser()
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     { }
 
-    public Name Name { get; set; }
+    public Name Name { get; init; }
 
     public EmailAddress PendingEmail { get; private set; } = EmailAddress.None;
 
@@ -27,7 +29,7 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
     public DateTimeOffset CreatedAt { get; private set; } = DateTimeOffset.UtcNow;
 
     public IReadOnlyList<EnrolmentUserLoginAttempt> Logins => _logins.AsReadOnly();
-    public ICollection<EnrolmentUserPasskey> PasskeyCredentials { get; set; } = [];
+    public ICollection<EnrolmentUserPasskey> PasskeyCredentials { get; init; } = [];
 
     public bool IsExpiredUnconfirmed(DateTimeOffset now) =>
         !EmailConfirmed && now - CreatedAt >= TimeSpan.FromHours(25);
@@ -78,7 +80,7 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
         => _logins.Add(new(Id, dateTime, status));
 
     public IReadOnlyCollection<IDomainEvent> GetDomainEvents()
-        => _domainEvents.ToList();
+        => [.. _domainEvents];
 
     public void ClearDomainEvents() 
         => _domainEvents.Clear();

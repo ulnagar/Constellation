@@ -22,7 +22,9 @@ public sealed class Assessment : AggregateRoot
     /// <summary>
     /// Required for EF Core
     /// </summary>
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Assessment() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public Assessment(
         string name,
@@ -110,10 +112,10 @@ public sealed class Assessment : AggregateRoot
     public void AddDownload(AssessmentDownload download) => 
         _downloads.Add(download);
 
-    public void RemoveDownload(AssessmentDownload download) =>
+    public static void RemoveDownload(AssessmentDownload download) =>
         download.Delete();
 
-    public Result AddStudent(Student student, List<Provision> provisions)
+    public Result AddStudent(Student student, ICollection<Provision> provisions)
     {
         AssessmentStudent? existingEntry = _students.FirstOrDefault(entry => entry.StudentId == student.Id);
 
@@ -122,7 +124,7 @@ public sealed class Assessment : AggregateRoot
 
         if (existingEntry is not null)
         {
-            existingEntry.Reinstate(provisions);
+            existingEntry.Reinstate([.. provisions]);
             return Result.Success();
         }
 

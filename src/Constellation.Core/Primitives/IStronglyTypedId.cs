@@ -10,7 +10,6 @@ public interface IStronglyTypedId<TSelf, TValue> : IStronglyTypedId
     static abstract TSelf FromValue(TValue value);
     static abstract TSelf Empty { get; }
 
-    static TSelf Parse<TSelf, TValue>(TValue raw)
-        where TSelf : IStronglyTypedId<TSelf, TValue>
+    static TSelf Parse(TValue raw)
         => TSelf.FromValue(raw);
 }

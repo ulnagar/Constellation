@@ -11,9 +11,11 @@ using System.Collections.Generic;
 
 public sealed class Course : AggregateRoot
 {
-    private readonly List<Offering> _offerings = new();
+    private readonly List<Offering> _offerings = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private Course() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private Course(
         string name,
@@ -42,7 +44,7 @@ public sealed class Course : AggregateRoot
     public decimal FullTimeEquivalentValue { get; private set; }
     public double TargetMinutesPerCycle { get; private set; }
     public bool RequiresSciencePracLesson { get; private set; }
-    public IReadOnlyList<Offering> Offerings => _offerings;
+    public IReadOnlyList<Offering> Offerings => _offerings.AsReadOnly();
 
     public static Result<Course> Create(
         string name,

@@ -13,7 +13,9 @@ public sealed class QueuedMessage
     private readonly List<MessageRecipient> _recipients = [];
     private readonly List<QueuedMessageError> _errors = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private QueuedMessage() { } // EF
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private QueuedMessage(
         MessageDraft draft,
@@ -45,7 +47,7 @@ public sealed class QueuedMessage
     public DateTimeOffset? ProcessedAt { get; private set; }
     public IReadOnlyList<QueuedMessageError> Errors => _errors.AsReadOnly();
     public IReadOnlyList<MessageRecipient> Recipients => _recipients.AsReadOnly();
-    public bool HasErrors { get; private set; } = false;
+    public bool HasErrors { get; private set; }
     public void MarkProcessed() => ProcessedAt = DateTimeOffset.UtcNow;
 
     private static readonly JsonSerializerSettings _jsonSettings = new()
@@ -83,7 +85,9 @@ public abstract class QueuedMessageError
 
 public sealed class RecipientError : QueuedMessageError
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private RecipientError() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public RecipientError(
         MessageRecipient recipient,
@@ -98,7 +102,9 @@ public sealed class RecipientError : QueuedMessageError
 
 public sealed class ExceptionError : QueuedMessageError
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private ExceptionError() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public ExceptionError(
         string error,

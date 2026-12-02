@@ -9,9 +9,9 @@ public sealed class MandatoryTrainingSettings
 
     public MandatoryTrainingSettings() { }
 
-    public List<StaffMemberLink> Contacts => _contacts;
+    public IReadOnlyList<StaffMemberLink> Contacts => _contacts.AsReadOnly();
 
-    public void AddContact(StaffId staffId, List<Grade> grades)
+    public void AddContact(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _contacts.FirstOrDefault(entry => entry.StaffId == staffId);
 
@@ -23,11 +23,11 @@ public sealed class MandatoryTrainingSettings
             return;
         }
 
-        StaffMemberLink newEntry = new(staffId, grades);
+        StaffMemberLink newEntry = new(staffId, [.. grades]);
         _contacts.Add(newEntry);
     }
 
-    public void RemoveContact(StaffId staffId, List<Grade> grades)
+    public void RemoveContact(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _contacts.FirstOrDefault(entry => entry.StaffId == staffId);
 

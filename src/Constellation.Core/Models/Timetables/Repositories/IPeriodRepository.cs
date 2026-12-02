@@ -12,15 +12,15 @@ using Tutorials.Identifiers;
 
 public interface IPeriodRepository
 {
-    Task<double> TotalDurationForCollectionOfPeriods(List<PeriodId> periodIds, CancellationToken cancellationToken = default);
+    Task<double> TotalDurationForCollectionOfPeriods(ICollection<PeriodId> periodIds, CancellationToken cancellationToken = default);
     Task<List<Period>> GetByDayAndOfferingId(int day, OfferingId offeringId, CancellationToken cancellationToken = default);
     Task<List<Period>> GetAll(CancellationToken cancellationToken = default);
-    Task<List<Period>> GetAllFromTimetable(List<Timetable> timetables, CancellationToken cancellationToken = default);
+    Task<List<Period>> GetAllFromTimetable(ICollection<Timetable> timetables, CancellationToken cancellationToken = default);
     Task<List<Period>> GetForTutorialOnDay(TutorialId tutorialId, DateOnly absenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
     Task<List<Period>> GetForOfferingOnDay(OfferingId offeringId, DateTime absenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
     Task<List<Period>> GetForOfferingOnDay(OfferingId offeringId, DateOnly absenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
     Task<Period?> GetById(PeriodId id, CancellationToken cancellationToken = default);
-    Task<List<Period>> GetListFromIds(List<PeriodId> periodIds, CancellationToken cancellationToken = default);
+    Task<List<Period>> GetListFromIds(ICollection<PeriodId> periodIds, CancellationToken cancellationToken = default);
     Task<List<Period>> GetCurrent(CancellationToken cancellationToken = default);
     Task<List<Period>> GetByWeekAndDay(PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
     Task<Period?> GetByPeriodCode(string code, CancellationToken cancellationToken = default);

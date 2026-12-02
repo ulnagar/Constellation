@@ -6,7 +6,7 @@ using System;
 
 public static class DifferenceErrors
 {
-    public static Func<DifferenceId, Error> NotFound = (id) => new(
+    public static readonly Func<DifferenceId, Error> NotFound = (id) => new(
         "Edval.Difference",
         $"A Difference with the Id {id} could not be found");
 }

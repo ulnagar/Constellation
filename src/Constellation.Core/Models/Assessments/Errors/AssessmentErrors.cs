@@ -3,6 +3,7 @@
 using Identifiers;
 using Shared;
 using Students.Identifiers;
+using System.Globalization;
 
 public static class AssessmentErrors
 {
@@ -21,5 +22,5 @@ public static class AssessmentErrors
     public static readonly Func<DateOnly, DateOnly, Error> ForwardDateAndLockDateConflict = (forwardDate, lockDate) =>
         new(
             "Assessment.ForwardDateAndLockDateConflict",
-            $"The selected Forward Date ({forwardDate.ToString("d")}) is invalid when matched to the Canvas Assignment Lock Date ({lockDate.ToString("d")})");
+            $"The selected Forward Date ({forwardDate.ToString("d", CultureInfo.CurrentCulture)}) is invalid when matched to the Canvas Assignment Lock Date ({lockDate.ToString("d", CultureInfo.CurrentCulture)})");
 }

@@ -13,7 +13,9 @@ public sealed class SmsRecipient : ValueObject<SmsRecipient, string>, IValueObje
     public static readonly SmsRecipient Aurora = new("Aurora", "0400896896");
     public static readonly SmsRecipient Unknown = new(string.Empty, string.Empty);
     
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private SmsRecipient() { } // Required by EF Core
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private SmsRecipient(string name, string phoneNumber)
     {

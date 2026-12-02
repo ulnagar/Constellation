@@ -45,20 +45,20 @@ internal sealed class CreateOfferingCommandHandler
         {
             _logger
                 .ForContext(nameof(CreateOfferingCommand), request, true)
-                .ForContext(nameof(Error), OfferingErrors.Validation.StartDateAfterEndDate, true)
+                .ForContext(nameof(Error), OfferingErrors.OfferingValidationErrors.StartDateAfterEndDate, true)
                 .Warning("Failed to create Offering");
 
-            return Result.Failure<OfferingId>(OfferingErrors.Validation.StartDateAfterEndDate);
+            return Result.Failure<OfferingId>(OfferingErrors.OfferingValidationErrors.StartDateAfterEndDate);
         }
 
         if (request.EndDate < _dateTime.Today)
         {
             _logger
                 .ForContext(nameof(CreateOfferingCommand), request, true)
-                .ForContext(nameof(Error), OfferingErrors.Validation.EndDateInPast, true)
+                .ForContext(nameof(Error), OfferingErrors.OfferingValidationErrors.EndDateInPast, true)
                 .Warning("Failed to create Offering");
 
-            return Result.Failure<OfferingId>(OfferingErrors.Validation.EndDateInPast);
+            return Result.Failure<OfferingId>(OfferingErrors.OfferingValidationErrors.EndDateInPast);
         }
 
         Course? course = await _courseRepository.GetById(request.CourseId, cancellationToken);

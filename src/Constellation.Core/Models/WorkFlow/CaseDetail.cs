@@ -30,7 +30,9 @@ public abstract class CaseDetail
 
 public sealed class AttendanceCaseDetail : CaseDetail
 {
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private AttendanceCaseDetail() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public StudentId StudentId { get; private set; } = StudentId.Empty;
     public string Name { get; private set; } = string.Empty;
@@ -103,7 +105,7 @@ public sealed class ComplianceCaseDetail : CaseDetail
 {
     public StudentId StudentId { get; private set; } = StudentId.Empty;
     public string Name { get; private set; } = string.Empty;
-    public Grade Grade { get; private set; }
+    public Grade Grade { get; private set; } = Grade.Empty;
     public SchoolCode SchoolCode { get; private set; } = SchoolCode.Empty;
     public string SchoolName { get; private set; } = string.Empty;
     public string IncidentId { get; private set; } = string.Empty;
@@ -175,8 +177,8 @@ public sealed class TrainingCaseDetail : CaseDetail
     public int DaysUntilDue => (int)DueDate.ToDateTime(TimeOnly.MinValue).Subtract(DateTime.Today).TotalDays;
 
     public static Result<CaseDetail> Create(
-        StaffMember teacher,
-        TrainingModule module,
+        StaffMember? teacher,
+        TrainingModule? module,
         TrainingCompletion? completion,
         IDateTimeProvider dateTime)
     {

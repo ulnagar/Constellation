@@ -207,7 +207,7 @@ public class OfferingTests
 
         // Assert
         result.IsSuccess.Should().BeFalse();
-        result.Error.Should().BeEquivalentTo(OfferingErrors.AddTeacher.AlreadyExists);
+        result.Error.Should().BeEquivalentTo(OfferingErrors.AddTeacherAlreadyExists);
     }
 
     [Fact]
@@ -415,7 +415,7 @@ public class OfferingTests
 
         // Assert
         result.IsFailure.Should().BeTrue();
-        result.Error.Should().BeEquivalentTo(OfferingErrors.RemoveTeacher.NotFound);
+        result.Error.Should().BeEquivalentTo(OfferingErrors.RemoveTeacherNotFound);
     }
 
     [Fact]
@@ -486,7 +486,7 @@ public class OfferingTests
 
         // Assert
         result.IsFailure.Should().BeTrue();
-        result.Error.Should().BeEquivalentTo(OfferingErrors.AddSession.AlreadyExists);
+        result.Error.Should().BeEquivalentTo(OfferingErrors.AddSessionAlreadyExists);
     }
 
     [Fact]
@@ -551,7 +551,7 @@ public class OfferingTests
 
         // Assert
         result.IsFailure.Should().BeTrue();
-        result.Error.Should().BeEquivalentTo(OfferingErrors.RemoveSession.NotFound);
+        result.Error.Should().BeEquivalentTo(OfferingErrors.RemoveSessionNotFound);
     }
 
     [Fact]

@@ -27,11 +27,13 @@ public sealed class AwardType : StringEnumeration<AwardType>
         if (string.IsNullOrWhiteSpace(value))
             return Empty;
 
-        IEnumerable<AwardType> defined = GetEnumerable
-            .Where(entry => entry.Value == value)
-            .ToList();
+        ICollection<AwardType> defined =
+        [
+            .. GetEnumerable
+                .Where(entry => entry.Value == value)
+        ];
 
-        if (!defined.Any() || defined.Count() > 1)
+        if (defined.Count != 1)
             return Empty;
 
         return defined.First();
@@ -41,7 +43,6 @@ public sealed class AwardType : StringEnumeration<AwardType>
         : base(value, value)
     {
         Value = value;
-        Grades = new();
     }
 
     private AwardType(string value, List<Grade> grades)
@@ -51,7 +52,7 @@ public sealed class AwardType : StringEnumeration<AwardType>
         Grades = grades;
     }
 
-    public List<Grade> Grades { get; }
+    public ICollection<Grade> Grades { get; } = [];
     
     public static IEnumerable<AwardType> GetOptions => GetEnumerable;
 }

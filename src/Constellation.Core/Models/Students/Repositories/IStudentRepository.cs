@@ -20,12 +20,12 @@ public interface IStudentRepository
     Task<Student?> GetBySRN(StudentReferenceNumber studentReferenceNumber, CancellationToken cancellationToken = default);
     Task<List<Student>> GetCurrentStudents(CancellationToken cancellationToken = default);
     Task<List<Student>> GetInactiveStudents(CancellationToken cancellationToken = default);
-    Task<List<Student>> GetListFromIds(List<StudentId> studentIds, CancellationToken cancellationToken = default);
+    Task<List<Student>> GetListFromIds(ICollection<StudentId> studentIds, CancellationToken cancellationToken = default);
     Task<List<Student>> GetCurrentEnrolmentsForOffering(OfferingId offeringId, CancellationToken cancellationToken = default);
     Task<List<Student>> GetCurrentEnrolmentsForCourse(CourseId courseId, CancellationToken cancellationToken = default);
     Task<List<Student>> GetEnrolmentsForCourseThisYear(CourseId courseId, CancellationToken cancellationToken = default);
     Task<bool> IsValidStudentId(StudentId studentId, CancellationToken cancellationToken = default);
-    Task<List<Student>> GetFilteredStudents(List<OfferingId> offeringIds, List<CourseId> courseIds, List<Grade> grades, List<SchoolCode> schoolCodes, CancellationToken cancellationToken = default);
+    Task<List<Student>> GetFilteredStudents(ICollection<OfferingId> offeringIds, ICollection<CourseId> courseIds, ICollection<Grade> grades, ICollection<SchoolCode> schoolCodes, CancellationToken cancellationToken = default);
     Task<List<Student>> GetCurrentStudentsFromSchool(SchoolCode schoolCode, CancellationToken cancellationToken = default);
     Task<List<Student>> GetCurrentStudentFromGrade(Grade grade, CancellationToken cancellationToken = default);
 
@@ -55,7 +55,7 @@ public interface IStudentRepository
     Task<StudentId> GetStudentIdFromNameFragments(string[] names, CancellationToken cancellationToken = default);
     Task<Dictionary<string, List<Student>>> GetCurrentEnrolmentsForCourseWithOfferingName(CourseId courseId, CancellationToken cancellationToken = default);
     Task<List<Student>> GetEnrolledForDates(DateOnly startDate, DateOnly endDate, CancellationToken cancellationToken = default);
-    Task<List<Student>> ForInterviewsExportAsync(List<Grade> filterGrades, List<OfferingId> filterClasses, CancellationToken cancellationToken = default);
+    Task<List<Student>> ForInterviewsExportAsync(ICollection<Grade> filterGrades, ICollection<OfferingId> filterClasses, CancellationToken cancellationToken = default);
 
     void Insert(Student student);
 }

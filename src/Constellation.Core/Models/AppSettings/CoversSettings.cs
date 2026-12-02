@@ -14,7 +14,7 @@ public sealed class CoversSettings
     private CoversSettings(
         IReadOnlyList<StaffMemberLink> supervisor)
     {
-        _supervisor = supervisor.ToList();
+        _supervisor = [.. supervisor];
     }
 
     public CoversSettings(
@@ -30,9 +30,9 @@ public sealed class CoversSettings
     public string ContactName { get; private set; } = string.Empty;
     public string ContactTitle { get; private set; } = string.Empty;
     public string ContactPhone { get; private set; } = string.Empty;
-    public List<StaffMemberLink> Supervisor => _supervisor;
+    public IReadOnlyList<StaffMemberLink> Supervisor => _supervisor.AsReadOnly();
 
-    public void AddSupervisor(StaffId staffId, List<Grade> grades)
+    public void AddSupervisor(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _supervisor.FirstOrDefault(entry => entry.StaffId == staffId);
 
@@ -44,11 +44,11 @@ public sealed class CoversSettings
             return;
         }
 
-        StaffMemberLink newEntry = new StaffMemberLink(staffId, grades);
+        StaffMemberLink newEntry = new StaffMemberLink(staffId, [.. grades]);
         _supervisor.Add(newEntry);
     }
 
-    public void RemoveSupervisor(StaffId staffId, List<Grade> grades)
+    public void RemoveSupervisor(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _supervisor.FirstOrDefault(entry => entry.StaffId == staffId);
 

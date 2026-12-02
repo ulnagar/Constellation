@@ -11,10 +11,10 @@ public interface IEnrolmentApplicationRepository
     Task<Application?> GetApplicationById(ApplicationId id, CancellationToken cancellationToken = default);
     Task<Application?> GetApplicationByReference(EnrolmentPeriodId periodId, string reference, CancellationToken cancellationToken = default);
     Task<Application?> GetApplicationByStudentId(EnrolmentPeriodId periodId, EnrolmentStudentId studentId, CancellationToken cancellationToken = default);
-    Task<List<Application>> GetApplicationFromStudentId(EnrolmentPeriodId periodId, List<EnrolmentStudentId> studentIds, CancellationToken cancellationToken = default);
+    Task<List<Application>> GetApplicationFromStudentId(EnrolmentPeriodId periodId, ICollection<EnrolmentStudentId> studentIds, CancellationToken cancellationToken = default);
 
     Task<List<Application>> GetApplicationsByPeriod(EnrolmentPeriodId id, CancellationToken cancellationToken = default);
-    Task<List<Application>> GetListFromIds(List<ApplicationId> ids, CancellationToken cancellationToken = default);
+    Task<List<Application>> GetListFromIds(ICollection<ApplicationId> ids, CancellationToken cancellationToken = default);
 
     void Insert(Application application);
 }

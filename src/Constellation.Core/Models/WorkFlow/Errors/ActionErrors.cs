@@ -35,19 +35,19 @@ public static class ActionErrors
         "Case.Action.AddAttendee.Duplicate",
         $"An attendee with that name already exists in the list");
 
-    public static Func<string, string, Error> CreateCaseTypeMismatch = (expected, provided) => new(
+    public static readonly Func<string, string, Error> CreateCaseTypeMismatch = (expected, provided) => new(
         "Case.Action.Create.CaseTypeMismatch",
         $"Action requires {expected} Case Type, but provided {provided}");
 
-    public static Func<ActionStatus, Error> UpdateStatusAlreadyClosed = status => new(
+    public static readonly Func<ActionStatus, Error> UpdateStatusAlreadyClosed = status => new(
         "Case.Action.UpdateStatus.Closed",
         $"Cannot change Status as the Action is already {status}");
 
-    public static Error UpdateStatusStatusNull = new(
+    public static readonly Error UpdateStatusStatusNull = new(
         "Case.Action.UpdateStatus.StatusNull",
         "Cannot change Status to blank");
 
-    public static Func<string, Error> InvalidOption = option => new(
+    public static readonly Func<string, Error> InvalidOption = option => new(
         "Case.Action.Update.InvalidOption",
         $"An invalid option was supplied for {option}");
 

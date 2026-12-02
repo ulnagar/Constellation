@@ -4,17 +4,16 @@ using Core.Models.Edval;
 
 public sealed class LissPublishClassMemberships
 {
-    public string ClassCode { get; set; }
-    public string EdvalClassCode { get; set; }
-    public string StudentId { get; set; }
+    public string ClassCode { get; set; } = string.Empty;
+    public string EdvalClassCode { get; set; } = string.Empty;
+    public string StudentId { get; set; } = string.Empty;
 
     public EdvalClassMembership ToClassMembership()
     {
-        return new()
-        {
-            EdvalClassCode = EdvalClassCode,
-            StudentId = StudentId,
-            ClassCode = ClassCode
-        };
+        return new(
+            ClassCode,
+            EdvalClassCode,
+            StudentId
+        );
     }
 }

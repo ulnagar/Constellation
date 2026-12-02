@@ -9,5 +9,5 @@ public interface IRolloverRepository
     Result RegisterDecision(RolloverDecision rolloverDecision);
     void Reset();
     void Remove(RolloverDecision rolloverDecision);
-    List<RolloverDecision> GetRegisteredDecisions();
+    ICollection<RolloverDecision> GetRegisteredDecisions();
 }

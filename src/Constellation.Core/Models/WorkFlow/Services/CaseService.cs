@@ -169,12 +169,12 @@ public sealed class CaseService : ICaseService
         if (teacher is null)
             return Result.Failure<Case>(StaffMemberErrors.NotFound(staffId));
 
-        TrainingModule module = await _moduleRepository.GetModuleById(moduleId, cancellationToken);
+        TrainingModule? module = await _moduleRepository.GetModuleById(moduleId, cancellationToken);
 
         if (module is null)
             return Result.Failure<Case>(TrainingModuleErrors.NotFound(moduleId));
 
-        TrainingCompletion completion = completionId != null
+        TrainingCompletion? completion = completionId != null
             ? module.Completions.FirstOrDefault(completion => completion.Id == completionId)
             : null;
 

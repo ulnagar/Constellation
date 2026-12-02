@@ -6,30 +6,17 @@ using System;
 
 public class DeviceAllocation
 {
-    public DeviceAllocation()
-    {
-            IsDeleted = false;
-            DateAllocated = DateTime.Now;
-        }
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+    private DeviceAllocation()
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
+    { }
 
-    public DeviceAllocation(StudentId studentId, string serialNumber)
-    {
-            StudentId = studentId;
-            SerialNumber = serialNumber;
-        }
-
-    public int Id { get; set; }
-    public Student Student { get; set; }
-    public StudentId StudentId { get; set; }
-    public Device Device { get; set; }
-    public string SerialNumber { get; set; }
-    public DateTime DateAllocated { get; set; }
-    public bool IsDeleted { get; set; }
-    public DateTime? DateDeleted { get; set; }
-
-    public void Delete()
-    {
-            IsDeleted = true;
-            DateDeleted = DateTime.Now;
-        }
+    public int Id { get; init; }
+    public Student Student { get; init; }
+    public StudentId StudentId { get; init; }
+    public Device Device { get; init; }
+    public string SerialNumber { get; init; }
+    public DateTime DateAllocated { get; init; }
+    public bool IsDeleted { get; init; }
+    public DateTime? DateDeleted { get; init; }
 }

@@ -39,13 +39,13 @@ public sealed class NominationPeriod
 
     public static Result<NominationPeriod> Create(
         string name,
-        List<Grade> grades,
+        ICollection<Grade> grades,
         DateOnly lockoutDate)
     {
         if (lockoutDate < DateOnly.FromDateTime(DateTime.Today))
             return Result.Failure<NominationPeriod>(AwardNominationPeriodErrors.PastDate);
 
-        return Result.Success(new NominationPeriod(name, lockoutDate, grades));
+        return Result.Success(new NominationPeriod(name, lockoutDate, [.. grades]));
     }
 
     public Result AddNomination(Nomination nomination)

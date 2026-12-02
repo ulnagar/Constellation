@@ -13,7 +13,7 @@ public interface IEnrolmentStudentRepository
     Task<EnrolmentStudent?> GetBySRN(StudentReferenceNumber srn, CancellationToken cancellationToken = default);
     Task<List<EnrolmentStudent>> GetByName(string firstName, string lastName, CancellationToken cancellationToken = default);
 
-    Task<List<EnrolmentStudent>> GetListFromIds(List<EnrolmentStudentId> studentIds, CancellationToken cancellationToken = default);
+    Task<List<EnrolmentStudent>> GetListFromIds(ICollection<EnrolmentStudentId> studentIds, CancellationToken cancellationToken = default);
 
     void Insert(EnrolmentStudent student);
     void Remove(EnrolmentStudent student);

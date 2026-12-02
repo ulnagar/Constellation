@@ -24,5 +24,5 @@ public interface IAttendanceRepository
     Task<List<AttendanceValue>> GetForStudentBetweenDates(StudentId studentId, DateOnly earlierEndDate, DateOnly laterEndDate, CancellationToken cancellationToken = default);
     Task<List<string>> GetPeriodNames(int year, CancellationToken cancellationToken = default);
     void Insert(AttendanceValue item);
-    void Insert(List<AttendanceValue> items);
+    void Insert(ICollection<AttendanceValue> items);
 }

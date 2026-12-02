@@ -19,9 +19,9 @@ public sealed class CanvasSettings
 
     public bool UseGroups { get; private set; }
     public bool UseSections { get; private set; }
-    public List<StaffMemberLink> Admins => _admins;
+    public IReadOnlyList<StaffMemberLink> Admins => _admins.AsReadOnly();
 
-    public void AddAdmin(StaffId staffId, List<Grade> grades)
+    public void AddAdmin(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _admins.FirstOrDefault(entry => entry.StaffId == staffId);
 
@@ -33,11 +33,11 @@ public sealed class CanvasSettings
             return;
         }
 
-        StaffMemberLink newEntry = new(staffId, grades);
+        StaffMemberLink newEntry = new(staffId, [.. grades]);
         _admins.Add(newEntry);
     }
 
-    public void RemoveAdmin(StaffId staffId, List<Grade> grades)
+    public void RemoveAdmin(StaffId staffId, ICollection<Grade> grades)
     {
         StaffMemberLink? existingEntry = _admins.FirstOrDefault(entry => entry.StaffId == staffId);
 

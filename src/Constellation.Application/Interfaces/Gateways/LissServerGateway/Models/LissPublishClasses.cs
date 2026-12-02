@@ -4,17 +4,16 @@ using Core.Models.Edval;
 
 public sealed class LissPublishClasses
 {
-    public string ClassCode { get; set; }
-    public string EdvalClassCode { get; set; }
-    public string Form { get; set; }
+    public string ClassCode { get; set; } = string.Empty;
+    public string EdvalClassCode { get; set; } = string.Empty;
+    public string Form { get; set; } = string.Empty;
 
     public EdvalClass ToClass()
     {
-        return new()
-        {
-            ClassCode = ClassCode,
-            EdvalClassCode = EdvalClassCode,
-            Form = Form
-        };
+        return new(
+            ClassCode,
+            EdvalClassCode,
+            Form
+        );
     }
 }

@@ -6,12 +6,14 @@ using Shared;
 
 public sealed class MailingAddress : ValueObject
 {
-    private static readonly IReadOnlySet<string> _validStates = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    private static readonly HashSet<string> _validStates = new(StringComparer.OrdinalIgnoreCase)
     {
         "NSW", "VIC", "QLD", "SA", "WA", "TAS", "ACT", "NT"
     };
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private MailingAddress() { } // Required by EF Core
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     private MailingAddress(string street, string town, string state, string postcode)
     {

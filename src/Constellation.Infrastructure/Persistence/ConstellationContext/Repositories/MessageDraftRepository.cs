@@ -62,12 +62,12 @@ internal sealed class MessageDraftRepository : IMessageDraftRepository
 
     public async Task<MessageDraft> GetDraft(
         Guid userId,
-        string? module = null,
+        string? sendingModule = null,
         CancellationToken cancellationToken = default)
     {
         await using ConstellationDbContext context = await _dbContextFactory.CreateDbContextAsync(cancellationToken);
 
-        return await GetOrCreateDraft(context, userId, module, cancellationToken);
+        return await GetOrCreateDraft(context, userId, sendingModule, cancellationToken);
     }
 
     public async Task<Result> AddRecipient(

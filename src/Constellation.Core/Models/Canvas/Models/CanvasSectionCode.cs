@@ -1,6 +1,7 @@
 ﻿namespace Constellation.Core.Models.Canvas.Models;
 
 using Offerings;
+using System.Globalization;
 
 public readonly record struct CanvasSectionCode
 {
@@ -12,7 +13,7 @@ public readonly record struct CanvasSectionCode
     
     public static CanvasSectionCode FromOffering(Offering offering)
     {
-        string year = offering.EndDate.Year.ToString();
+        string year = offering.EndDate.Year.ToString(CultureInfo.CurrentCulture);
 
         return new($"{year}-{offering.Name.Value}");
     }

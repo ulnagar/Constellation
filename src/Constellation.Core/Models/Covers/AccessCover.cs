@@ -15,6 +15,7 @@ public sealed class AccessCover : Cover
         CoverTeacherType teacherType,
         string teacherId,
         string note)
+        : base(teacherType, teacherId)
     {
         Id = new();
         OfferingId = offeringId;

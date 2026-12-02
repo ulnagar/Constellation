@@ -16,6 +16,6 @@ public interface IFacultyRepository
     Task<bool> ExistsWithName(string name, CancellationToken cancellationToken = default);
     Task<Faculty?> GetByCourseId(CourseId courseId, CancellationToken cancellationToken = default);
     Task<Faculty?> GetByOfferingId(OfferingId offeringId, CancellationToken cancellationToken = default);
-    Task<List<Faculty>> GetListFromIds(List<FacultyId> facultyIds, CancellationToken cancellationToken = default);
+    Task<List<Faculty>> GetListFromIds(ICollection<FacultyId> facultyIds, CancellationToken cancellationToken = default);
     void Insert(Faculty faculty);
 }

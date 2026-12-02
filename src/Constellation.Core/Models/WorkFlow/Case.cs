@@ -15,7 +15,7 @@ using System.Linq;
 
 public sealed class Case : AggregateRoot, IAuditableEntity
 {
-    private readonly List<Action> _actions = new();
+    private readonly List<Action> _actions = [];
 
     private Case() { } // Required by EF Core
 
@@ -35,7 +35,7 @@ public sealed class Case : AggregateRoot, IAuditableEntity
 
     public CaseStatus Status { get; private set; } = CaseStatus.Open;
 
-    public IReadOnlyList<Action> Actions => _actions.ToList();
+    public IReadOnlyList<Action> Actions => [.. _actions];
     public string? CreatedBy { get; set; } = string.Empty;
     public DateTime CreatedAt { get; set; } = DateTime.MinValue;
     public string? ModifiedBy { get; set; } = string.Empty;

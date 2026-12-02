@@ -51,10 +51,10 @@ public class AbsenceConfiguration: IAuditableEntity
         DateOnly? endDate)
     {
         if (endDate.HasValue && endDate.Value < startDate)
-            return Result.Failure<AbsenceConfiguration>(ValidationErrors.Date.RangeReversed(startDate, endDate.Value));
+            return Result.Failure<AbsenceConfiguration>(DateValidationErrors.RangeReversed(startDate, endDate.Value));
 
         if (studentId == StudentId.Empty)
-            return Result.Failure<AbsenceConfiguration>(ValidationErrors.String.RequiredIsNull(nameof(studentId)));
+            return Result.Failure<AbsenceConfiguration>(StringValidationErrors.RequiredIsNull(nameof(studentId)));
 
         return new AbsenceConfiguration(
             studentId,
@@ -66,7 +66,7 @@ public class AbsenceConfiguration: IAuditableEntity
     public Result Cancel(DateOnly cancelDate)
     {
         if (cancelDate < ScanStartDate || cancelDate > ScanEndDate)
-            return Result.Failure(ValidationErrors.Date.OutOfRange(cancelDate, ScanStartDate, ScanEndDate));
+            return Result.Failure(DateValidationErrors.OutOfRange(cancelDate, ScanStartDate, ScanEndDate));
 
         if (IsDeleted)
             return Result.Failure(AbsenceConfigurationErrors.AlreadyCancelled);

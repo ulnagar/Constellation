@@ -1,5 +1,4 @@
-﻿#nullable enable
-namespace Constellation.Core.Shared;
+﻿namespace Constellation.Core.Shared;
 
 using Microsoft.AspNetCore.Identity;
 using System;

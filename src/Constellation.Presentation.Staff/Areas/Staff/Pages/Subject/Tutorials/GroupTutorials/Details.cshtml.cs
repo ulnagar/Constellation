@@ -97,7 +97,7 @@ public class DetailsModel : BasePageModel
         if (viewModel.StudentId == StudentId.Empty)
         {
             _logger
-                .ForContext(nameof(Error), ValidationErrors.String.RequiredIsNull(nameof(viewModel.StudentId)), true)
+                .ForContext(nameof(Error), StringValidationErrors.RequiredIsNull(nameof(viewModel.StudentId)), true)
                 .Warning("Failed to enrol student in Group Tutorial by user {User}", _currentUserService.UserName);
 
             await PreparePage();

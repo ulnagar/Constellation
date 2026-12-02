@@ -1,13 +1,22 @@
 ﻿namespace Constellation.Core.Models.Edval;
 
-using Constellation.Core.Models.Edval.Enums;
 using System;
 
 public sealed class EdvalClassMembership
 {
-    public string ClassCode { get; set; }
-    public string EdvalClassCode { get; set; }
-    public string StudentId { get; set; }
+    public EdvalClassMembership(
+        string classCode,
+        string edvalClassCode,
+        string studentId)
+    {
+        ClassCode = classCode;
+        EdvalClassCode = edvalClassCode;
+        StudentId = studentId;
+    }
+
+    public string ClassCode { get; private set; }
+    public string EdvalClassCode { get; private set; }
+    public string StudentId { get; private set; }
 
     public string OfferingName => ClassCode.Replace(" ", "", StringComparison.InvariantCultureIgnoreCase).PadLeft(7, '0');
 

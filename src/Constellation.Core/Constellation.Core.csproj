@@ -4,6 +4,10 @@
     <Configurations>Debug;Release</Configurations>
   </PropertyGroup>
 
+	<PropertyGroup>
+		<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+	</PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="MediatR.Contracts" />
     <PackageReference Include="Microsoft.Extensions.Identity.Stores" />

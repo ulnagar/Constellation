@@ -13,7 +13,9 @@ public sealed class NominationNotification
     private readonly List<EmailRecipient> _toAddresses = [];
     private readonly List<EmailRecipient> _ccAddresses = [];
 
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
     private NominationNotification() { }
+#pragma warning restore CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring as nullable.
 
     public NominationNotificationId Id { get; private set; }
     public AwardNominationPeriodId PeriodId { get; private set; }
@@ -29,11 +31,11 @@ public sealed class NominationNotification
     public static NominationNotification Create(
         AwardNominationPeriodId periodId,
         AwardNotificationType type,
-        List<AwardNominationId> nominations,
+        ICollection<AwardNominationId> nominations,
         DateTime sentAt,
         EmailRecipient from,
-        List<EmailRecipient> to,
-        List<EmailRecipient> cc,
+        ICollection<EmailRecipient> to,
+        ICollection<EmailRecipient> cc,
         string subject,
         string body)
     {

@@ -42,9 +42,9 @@ public interface IOfferingRepository
     Task<List<Offering>> GetActiveThisYearByCourseId(CourseId courseId, CancellationToken cancellationToken = default);
     Task<List<Offering>> GetActiveByGrade(Grade grade, CancellationToken cancellationToken = default);
     Task<List<Offering>> GetByCourseId(CourseId courseId, CancellationToken cancellationToken = default);
-    Task<List<Offering>> GetCurrentEnrolmentsFromStudentForDate(StudentId studentId, DateTime AbsenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
-    Task<List<Offering>> GetCurrentEnrolmentsFromStudentForDate(StudentId studentId, DateOnly AbsenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
-    Task<List<Offering>> GetFromListOfPeriodIds(List<PeriodId> periodIds, CancellationToken cancellationToken = default);
+    Task<List<Offering>> GetCurrentEnrolmentsFromStudentForDate(StudentId studentId, DateTime absenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
+    Task<List<Offering>> GetCurrentEnrolmentsFromStudentForDate(StudentId studentId, DateOnly absenceDate, PeriodWeek week, PeriodDay day, CancellationToken cancellationToken = default);
+    Task<List<Offering>> GetFromListOfPeriodIds(ICollection<PeriodId> periodIds, CancellationToken cancellationToken = default);
 
     /// <summary>
     /// Get all current Course Offerings that a student is enrolled in
@@ -64,5 +64,5 @@ public interface IOfferingRepository
     Task<List<Offering>> GetWithLinkedCanvasResource(CanvasCourseCode courseCode, CancellationToken cancellationToken = default);
 
     Task<List<Offering>> GetOfferingsFromSameGroup(OfferingId offeringId, CancellationToken cancellationToken = default);
-    Task<List<Offering>> GetListFromIds(List<OfferingId> offeringIds, CancellationToken cancellationToken = default);
+    Task<List<Offering>> GetListFromIds(ICollection<OfferingId> offeringIds, CancellationToken cancellationToken = default);
 }
