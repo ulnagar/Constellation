@@ -24,7 +24,7 @@ public sealed class EmailAddress : ValueObject<EmailAddress, string>, IValueObje
         if (!RegularExpressions.EmailAddress().IsMatch(email))
             return Result.Failure<EmailAddress>(EmailAddressErrors.EmailInvalid);
 
-        return new EmailAddress(email);
+        return new EmailAddress(email.Trim());
     }
 
     public string Email => Value;

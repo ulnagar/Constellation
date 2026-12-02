@@ -592,3 +592,9 @@ a.badge:is(:focus, .focus) {
     text-align: center;
     font-size: 40pt;
 }
+
+/* Make the custom checkbox larger */
+.custom-checkbox {
+    height: 2rem;
+    width: 2rem;
+}
