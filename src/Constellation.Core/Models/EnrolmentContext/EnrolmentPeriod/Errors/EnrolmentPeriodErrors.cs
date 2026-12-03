@@ -48,4 +48,8 @@ public static class EnrolmentPeriodErrors
     public static readonly Error PeriodMismatch = new(
         "Enrolment.Period.PeriodMismatch",
         "The requested record does not belong to the currently selected Enrolment Period");
+
+    public static readonly Error NoneFound = new(
+        "Enrolment.Period.NoneFound",
+        "Could not find any Enrolment Period");
 }

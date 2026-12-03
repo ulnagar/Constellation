@@ -1,5 +1,6 @@
 ﻿namespace Constellation.Infrastructure.Persistence.EnrolmentContext.Repositories;
 
+using Constellation.Core.Models.EnrolmentContext.EnrolmentParent.Identifiers;
 using Core.Models.EnrolmentContext.Application;
 using Core.Models.EnrolmentContext.Application.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentPeriod.Identifiers;
@@ -65,7 +66,15 @@ internal sealed class EnrolmentApplicationRepository : IEnrolmentApplicationRepo
                 entry.PeriodId == periodId &&
                 studentIds.Contains(entry.StudentId))
             .ToListAsync(cancellationToken);
-    
+
+    public async Task<List<Application>> GetApplicationsByParent(
+        EnrolmentParentId parentId,
+        CancellationToken cancellationToken = default) =>
+        await _context
+            .Set<Application>()
+            .Where(application => application.Parents.Any(parent => parent.Id == parentId))
+            .ToListAsync(cancellationToken);
+
     public async Task<List<Application>> GetApplicationsByPeriod(
         EnrolmentPeriodId id,
         CancellationToken cancellationToken = default) =>

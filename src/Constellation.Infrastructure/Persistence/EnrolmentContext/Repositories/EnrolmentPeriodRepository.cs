@@ -51,5 +51,13 @@ internal sealed class EnrolmentPeriodRepository
             .Set<EnrolmentPeriod>()
             .FirstOrDefaultAsync(period => period.Id == id, cancellationToken);
 
+    public async Task<List<EnrolmentPeriod>> GetListFromIds(
+        List<EnrolmentPeriodId> periodIds,
+        CancellationToken cancellationToken = default) =>
+        await _context
+            .Set<EnrolmentPeriod>()
+            .Where(period => periodIds.Contains(period.Id))
+            .ToListAsync(cancellationToken);
+
     public void Insert(EnrolmentPeriod period) => _context.Set<EnrolmentPeriod>().Add(period);
 }

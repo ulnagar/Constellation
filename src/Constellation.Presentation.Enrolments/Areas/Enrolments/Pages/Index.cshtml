@@ -4,13 +4,13 @@
 }
 
 <ul>
-    @foreach (var student in Model.Students)
+    @foreach (var student in Model.Applications.GroupBy(entry => (entry.StudentId, entry.Student)))
     {
-        <li>@student.Name</li>
+        <li>@student.Key.Student</li>
         <ul>
-            @foreach (var application in Model.Applications.Where(entry => entry.StudentId == student.Id))
+            @foreach (var application in student)
             {
-                <li>@application.Grade - @application.Program</li>
+                <li>@application.Grade - @application.PeriodName</li>
             }
         </ul>
     }

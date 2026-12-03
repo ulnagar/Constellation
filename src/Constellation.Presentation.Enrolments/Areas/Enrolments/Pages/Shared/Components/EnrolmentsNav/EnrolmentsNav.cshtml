@@ -10,23 +10,28 @@
 <div class="collapse navbar-collapse" id="nav-sidebar">
     <nav class="flex-column">
         <div class="nav-item px-3">
-            <a class="nav-link disabled" asp-page="/Index" asp-area="Enrolments" onclick="showLoader()">
+            <a class="nav-link" asp-page="/Index" asp-area="Enrolments" onclick="showLoader()">
                 <i class="fas fa-home-lg" aria-hidden="true"></i> Home
             </a>
         </div>
         <div class="nav-item px-3">
-            <a class="nav-link" asp-page="/Enrolment/Offer" asp-area="Enrolments" onclick="showLoader()">
-                <i class="fas fa-calendar-day" aria-hidden="true"></i> Enrolment
+            <a class="nav-link" asp-page="/Applications/Index" asp-area="Enrolments" onclick="showLoader()">
+                <i class="fas fa-file-exclamation" aria-hidden="true"></i> Applications
             </a>
         </div>
         <div class="nav-item px-3">
-            <a class="nav-link disabled" asp-page="/Wellbeing" asp-area="Enrolments" onclick="showLoader()">
-                <i class="fas fa-file-alt" aria-hidden="true"></i> Wellbeing
+            <a class="nav-link" asp-page="/Forms/Index" asp-area="Enrolments" onclick="showLoader()">
+                <i class="fas fa-file-alt" aria-hidden="true"></i> Enrolment Forms
             </a>
         </div>
         <div class="nav-item px-3">
-            <a class="nav-link disabled" asp-page="/Contacts" asp-area="Enrolments" onclick="showLoader()">
-                <i class="fas fa-mail-bulk" aria-hidden="true"></i> Contacts
+            <a class="nav-link" asp-page="/Contacts/Index" asp-area="Enrolments" onclick="showLoader()">
+                <i class="fas fa-address-book" aria-hidden="true"></i> School Contacts
+            </a>
+        </div>
+        <div class="nav-item px-3">
+            <a class="nav-link" asp-page="/Profile/Index" asp-area="Enrolments" onclick="showLoader()">
+                <i class="fas fa-user-circle" aria-hidden="true"></i> Profile
             </a>
         </div>
     </nav>

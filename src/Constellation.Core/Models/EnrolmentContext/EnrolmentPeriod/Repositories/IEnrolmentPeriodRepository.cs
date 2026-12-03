@@ -9,6 +9,7 @@ public interface IEnrolmentPeriodRepository
     Task<List<EnrolmentPeriod>> GetCurrentEnrolmentPeriods(CancellationToken cancellationToken = default);
     Task<List<EnrolmentPeriod>> GetCurrentYearEnrolmentPeriods(CancellationToken cancellationToken = default);
     Task<EnrolmentPeriod?> GetEnrolmentPeriodById(EnrolmentPeriodId id, CancellationToken cancellationToken = default);
+    Task<List<EnrolmentPeriod>> GetListFromIds(List<EnrolmentPeriodId> periodIds, CancellationToken cancellationToken = default);
 
     void Insert(EnrolmentPeriod period);
 }

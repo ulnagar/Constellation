@@ -1,6 +1,7 @@
 ﻿namespace Constellation.Core.Models.EnrolmentContext.Application.Errors;
 
 using Core.Enums;
+using EnrolmentParent.Identifiers;
 using EnrolmentPeriod.Enums;
 using Enums;
 using Extensions;
@@ -53,4 +54,8 @@ public static class EnrolmentApplicationErrors
     public static readonly Func<EnrolmentCourse, Error> CourseMustIncludeLine = course => new(
         "Enrolment.Application.CourseMustIncludeLine",
         $"The selected course {course} must include a timetable line");
+
+    public static readonly Func<EnrolmentParentId, Error> NotFoundByParent = id => new(
+        "Enrolment.Application.NotFoundByParent",
+        $"Could not find any Applications linked to Parent with id {id}");
 }

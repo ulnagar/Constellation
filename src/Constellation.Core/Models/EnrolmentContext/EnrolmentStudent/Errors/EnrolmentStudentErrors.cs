@@ -12,4 +12,8 @@ public static class EnrolmentStudentErrors
     public static readonly Error MustHaveOneParent = new(
         "Enrolment.Student.MustHaveOneParent",
         "A student must have at least one parent linked");
+
+    public static readonly Error NoneFound = new(
+        "Enrolment.Student.NoneFound",
+        "Could not find any Student");
 }
