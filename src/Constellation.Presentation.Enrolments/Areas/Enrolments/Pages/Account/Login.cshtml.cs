@@ -38,14 +38,24 @@ public class LoginModel : BasePageModel
     {
     }
 
-    public async Task OnPostLoginViaEmail(string email, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> OnPostLoginViaEmail(string email, CancellationToken cancellationToken = default)
     {
         if (string.IsNullOrWhiteSpace(email))
         {
             ModelState.AddModelError("email", "Email is required");
 
-            return;
+            return Page();
         }
+
+#if DEBUG
+        if (email.StartsWith('~'))
+        {
+            // For debugging purposes only
+            email = email[1..];
+
+            return RedirectToPage("/Account/Confirm", "Bypass", new { area = "Enrolments", email = email });
+        }
+#endif
 
         Result<EmailAddress> emailAddress = EmailAddress.Create(email);
 
@@ -53,7 +63,7 @@ public class LoginModel : BasePageModel
         {
             ModelState.AddModelError("email", "Email must be valid");
 
-            return;
+            return Page();
         }
 
         // Send the login link to email
@@ -69,6 +79,8 @@ public class LoginModel : BasePageModel
 
         Status = LoginStatus.ShowMessage;
         Message = "If there's an account for that address, we've sent a link to it. It can take a few minutes to arrive.";
+
+        return Page();
     }
 
     public async Task OnPostLoginViaSms(string phoneNumber)

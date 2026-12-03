@@ -44,7 +44,7 @@ public class IndexModel : BasePageModel
 
         if (userId is null)
             return;
-
+        
         List<EnrolmentParent> parents = await _parentRepository.GetByUserId(userId.Value);
 
         if (parents.Count == 0 || parents.Count > 1)

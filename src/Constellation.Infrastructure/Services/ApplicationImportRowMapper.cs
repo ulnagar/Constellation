@@ -13,8 +13,6 @@ using Core.Models;
 using Core.Models.EnrolmentContext.Application;
 using Core.Models.EnrolmentContext.Application.Enums;
 using Core.Models.EnrolmentContext.EnrolmentParent;
-using Core.Models.EnrolmentContext.EnrolmentParent.Errors;
-using Core.Models.EnrolmentContext.EnrolmentParent.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentStudent;
 using Core.Models.Identifiers;
 using Core.Models.Students.Enums;
@@ -22,6 +20,7 @@ using Core.Models.Students.Errors;
 using Core.Models.Students.ValueObjects;
 using Core.Shared;
 using Core.ValueObjects;
+using Models.ApplicationImportRowMapper;
 using System.Collections.Generic;
 using System.Globalization;
 
@@ -601,33 +600,6 @@ internal sealed class ApplicationImportRowMapper : IImportRowMapper<(Application
                 address);
 
         return Result.Failure<EnrolmentParent>(ImportErrors.RequiredFieldMissing("Parent Name", row.RowNumber));
-    }
-
-    private sealed record StudentUpdates(
-    Name? Name,
-    StudentReferenceNumber? Srn,
-    DateOnly? DateOfBirth,
-    Gender? Gender,
-    EmailAddress? Email)
-    {
-        public void ApplyTo(EnrolmentStudent student)
-        {
-            if (Name is not null) student.UpdateStudentName(Name);
-            if (Srn is not null) student.UpdateStudentReferenceNumber(Srn);
-            if (DateOfBirth is not null) student.UpdateDateOfBirth(DateOfBirth.Value);
-            if (Gender is not null) student.UpdateGender(Gender);
-            if (Email is not null) student.UpdateStudentEmail(Email);
-        }
-    }
-
-    private sealed record ParentUpdates(Name? Name, PhoneNumber? Phone, MailingAddress? Address)
-    {
-        public void ApplyTo(EnrolmentParent parent)
-        {
-            if (Name is not null) parent.UpdateParentName(Name);
-            if (Phone is not null) parent.UpdateParentPhone(Phone);
-            if (Address is not null) parent.UpdateMailingAddress(Address);
-        }
     }
 
     // A blank cell means "no change".

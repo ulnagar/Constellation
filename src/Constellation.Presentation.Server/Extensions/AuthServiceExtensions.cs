@@ -46,6 +46,22 @@ public static class AuthServiceExtensions
                 options.AccessDeniedPath = "/Enrolments/Account/AccessDenied";
                 options.ExpireTimeSpan = TimeSpan.FromDays(14);
                 options.SlidingExpiration = true;
+
+                // The below code intercepts any redirect to the login page from an /Enrolments/Account route and removes the
+                // returnUrl query string parameter. This is to prevent the user from being redirected to the logout page
+                // immediately after logging in.6
+                var defaultRedirectToLogin = options.Events.OnRedirectToLogin;
+                options.Events.OnRedirectToLogin = context =>
+                {
+                    if (context.Request.Path.StartsWithSegments(
+                            "/Enrolments/Account", StringComparison.OrdinalIgnoreCase))
+                    {
+                        context.Response.Redirect(context.Options.LoginPath);
+                        return Task.CompletedTask;
+                    }
+
+                    return defaultRedirectToLogin(context);
+                };
             });
 
         return services;

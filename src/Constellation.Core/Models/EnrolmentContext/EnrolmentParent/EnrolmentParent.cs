@@ -1,7 +1,6 @@
 ﻿namespace Constellation.Core.Models.EnrolmentContext.EnrolmentParent;
 
 using EnrolmentStudent;
-using Events;
 using Identifiers;
 using Primitives;
 using ValueObjects;
@@ -55,7 +54,7 @@ public sealed class EnrolmentParent : AggregateRoot
             phoneNumber ?? ValueObjects.PhoneNumber.Empty,
             mailingAddress);
 
-        parent.RaiseDomainEvent(new EnrolmentParentCreatedDomainEvent(new(), parent.Id));
+        //parent.RaiseDomainEvent(new EnrolmentParentCreatedDomainEvent(new(), parent.Id));
 
         return parent;
     }

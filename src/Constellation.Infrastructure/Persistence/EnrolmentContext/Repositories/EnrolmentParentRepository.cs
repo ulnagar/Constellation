@@ -53,7 +53,7 @@ internal sealed class EnrolmentParentRepository : IEnrolmentParentRepository
         CancellationToken cancellationToken = default) =>
         await _context
             .Set<EnrolmentParent>()
-            .Where(parent => emails.Contains(parent.Email.Email))
+            .Where(parent => emails.Contains(parent.Email))
             .ToListAsync(cancellationToken);
 
     public void Insert(EnrolmentParent parent) => _context.Set<EnrolmentParent>().Add(parent);

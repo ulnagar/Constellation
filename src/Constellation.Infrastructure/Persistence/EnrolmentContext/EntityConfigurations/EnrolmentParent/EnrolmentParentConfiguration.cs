@@ -34,6 +34,10 @@ internal sealed class EnrolmentParentConfiguration : IEntityTypeConfiguration<En
             .IsRequired(false);
 
         builder
+            .Navigation(entry => entry.Students)
+            .AutoInclude();
+
+        builder
             .OwnsOne(
                 entry => entry.MailingAddress,
                 owned => owned.ConfigureMailingAddress());
