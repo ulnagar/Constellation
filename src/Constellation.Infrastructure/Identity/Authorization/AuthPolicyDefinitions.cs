@@ -4,6 +4,7 @@ using Application.Domains.EnrolmentContext.Helpers;
 using Application.Models.Identity;
 using Constellation.Application.Models.Auth;
 using Microsoft.AspNetCore.Authorization;
+using System.Diagnostics.Tracing;
 
 public static class AuthPolicyDefinitions
 {
@@ -44,8 +45,17 @@ public static class AuthPolicyDefinitions
     public static AuthorizationOptions AddEnrolmentsPolicies(this AuthorizationOptions options)
     {
         options.AddPolicy(AuthPolicies.IsEnrolmentsPortalUser, policy =>
-            policy.AddAuthenticationSchemes(EnrolmentsIdentityConstants.AuthenticationScheme)
-                .RequireAuthenticatedUser());
+        {
+            policy.AddAuthenticationSchemes(EnrolmentsIdentityConstants.AuthenticationScheme);
+            policy.RequireAuthenticatedUser();
+        });
+
+        options.AddPolicy(AuthPolicies.CanAccessEnrolmentForm, policy =>
+        {
+            policy.AddAuthenticationSchemes(EnrolmentsIdentityConstants.AuthenticationScheme);
+            policy.RequireAuthenticatedUser();
+            policy.Requirements.Add(new CanAccessEnrolmentFormRequirement());
+        });
 
         return options;
     }

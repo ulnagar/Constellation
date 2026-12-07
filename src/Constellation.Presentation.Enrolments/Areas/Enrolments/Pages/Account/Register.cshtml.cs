@@ -7,6 +7,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Models;
+using Presentation.Shared.Extensions;
 using Serilog;
 
 [AllowAnonymous]
@@ -24,6 +25,7 @@ public class RegisterModel : BasePageModel
         _mediator = mediator;
         _authService = authService;
         _logger = logger
+            .ForEnrolmentsPortal()
             .ForContext<RegisterModel>();
     }
 

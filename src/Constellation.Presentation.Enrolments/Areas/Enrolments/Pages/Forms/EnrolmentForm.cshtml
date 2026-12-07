@@ -1,5 +1,5 @@
-﻿@page "{offerToken?}"
-@model Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Offer.IndexModel
+﻿@page "{offerId:guid}"
+@model Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Forms.EnrolmentFormModel
 
 @using Constellation.Core.Enums
 @using Constellation.Core.Extensions
@@ -25,14 +25,12 @@
 
 @if (responded)
 {
-    <h6 class="mt-2">Below is the response we received for this Offer. If you need to change any details, please contact the school on <tel>1300 287 629</tel>, or via email at <a href="mailto:auroracoll-h.school@det.nsw.edu.au">auroracoll-h.school@det.nsw.edu.au</a></h6>
+    <h6 class="mt-2">Below is the response we received for this Offer. If you need to change any details, please contact the school on <tel>1300 287 629</tel> or via email at <a href="mailto:auroracoll-h.school@det.nsw.edu.au">auroracoll-h.school@det.nsw.edu.au</a></h6>
 }
 
 <hr class="mb-3" />
 
 <form method="post" inert="@responded">
-    <input type="hidden" asp-for="Id" />
-    
     @{
         var offerResponseId = Html.IdFor(m => m.OfferResponse).ToString();
     }
@@ -158,7 +156,7 @@
             <div class="mt-3">
                 <p class="h4">Please note:</p>
                 <ul>
-                    <li>Enrolment in Aurora College is contigent on the student being co-enrolled in an authorised host school. Students who do not meet this requirement are ineligible for enrolment at Aurora College.</li>
+                    <li>Enrolment in Aurora College is contingent on the student being co-enrolled in an authorised host school. Students who do not meet this requirement are ineligible for enrolment at Aurora College.</li>
                     <li>To update details after this form has been submitted, contact the school on <tel>1300 287 629</tel> or at <a href="mailto:aurorcoll-h.school@det.nsw.edu.au">auroracoll-h.school@det.nsw.edu.au</a></li>
                     <li>
                         <div data-show-when="CourtOrders=Yes">
@@ -170,7 +168,7 @@
                     <li>
                         <div data-show-when="HealthConditions=Yes">
                             <div>
-                                A staff member will contact your family to discuss <span class="fw-bold">health condititions</span>
+                                A staff member will contact your family to discuss <span class="fw-bold">health conditions</span>
                             </div>
                         </div>
                     </li>

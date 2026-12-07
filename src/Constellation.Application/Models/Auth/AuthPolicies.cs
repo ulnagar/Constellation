@@ -14,4 +14,5 @@ public static class AuthPolicies
 
 
     public const string IsEnrolmentsPortalUser = "IsEnrolmentsPortalUser";
+    public const string CanAccessEnrolmentForm = "CanAccessEnrolmentForm";
 }

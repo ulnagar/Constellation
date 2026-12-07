@@ -24,4 +24,5 @@ public interface ITeamsGateway
     void AddChannelOwner(string groupId, string channelName, string userEmail);
     void RemoveChannelMember(string groupId, string channelName, string userEmail);
     void DemoteChannelOwner(string groupId, string channelName, string userEmail);
+
 }

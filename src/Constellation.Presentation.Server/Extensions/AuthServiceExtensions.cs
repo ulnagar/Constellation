@@ -28,6 +28,7 @@ public static class AuthServiceExtensions
             
         services
             .AddIdentityCore<EnrolmentUser>()
+            .AddClaimsPrincipalFactory<EnrolmentPortalUserClaimPrincipalFactory>()
             .AddEntityFrameworkStores<EnrolmentDbContext>()
             .AddTokenProvider<EnrolmentsDataProtectorTokenProvider<EnrolmentUser>>(EnrolmentsIdentityConstants.EmailTokenProvider)
             .AddTokenProvider<PhoneNumberTokenProvider<EnrolmentUser>>(EnrolmentsIdentityConstants.PhoneTokenProvider)
@@ -49,7 +50,7 @@ public static class AuthServiceExtensions
 
                 // The below code intercepts any redirect to the login page from an /Enrolments/Account route and removes the
                 // returnUrl query string parameter. This is to prevent the user from being redirected to the logout page
-                // immediately after logging in.6
+                // immediately after logging in.
                 var defaultRedirectToLogin = options.Events.OnRedirectToLogin;
                 options.Events.OnRedirectToLogin = context =>
                 {

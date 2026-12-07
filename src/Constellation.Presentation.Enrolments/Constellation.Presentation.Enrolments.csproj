@@ -9,4 +9,9 @@
 		<ProjectReference Include="..\Constellation.Presentation.Shared\Constellation.Presentation.Shared.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <Folder Include="Areas\Enrolments\Pages\Applications\" />
+	  <Folder Include="Areas\Enrolments\Pages\Contacts\" />
+	</ItemGroup>
+
 </Project>

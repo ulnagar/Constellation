@@ -1,4 +1,4 @@
-namespace Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Offer;
+namespace Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Forms;
 
 using Application.Domains.EnrolmentContext.Offers.Commands.RecordParentResponseToOffer;
 using Application.Domains.EnrolmentContext.Offers.Queries.GetOfferForResponse;
@@ -16,8 +16,8 @@ using Models;
 using Presentation.Shared.Extensions;
 using Serilog;
 
-[Authorize(Policy = AuthPolicies.IsEnrolmentsPortalUser)]
-public class IndexModel : BasePageModel
+[Authorize(Policy = AuthPolicies.CanAccessEnrolmentForm)]
+public class EnrolmentFormModel : BasePageModel
 {
     private readonly ISender _mediator;
     private readonly ICurrentUserService _currentUserService;
@@ -25,7 +25,7 @@ public class IndexModel : BasePageModel
     private readonly LinkGenerator _linkGenerator;
     private readonly ILogger _logger;
 
-    public IndexModel(
+    public EnrolmentFormModel(
         ISender mediator,
         ICurrentUserService currentUserService,
         IDateTimeProvider dateTime,
@@ -38,14 +38,11 @@ public class IndexModel : BasePageModel
         _linkGenerator = linkGenerator;
         _logger = logger
             .ForEnrolmentsPortal()
-            .ForContext<IndexModel>();
+            .ForContext<EnrolmentFormModel>();
     }
 
     [BindProperty(SupportsGet = true)]
-    public string? OfferToken { get; set; }
-    
-    [BindProperty]
-    public OfferId Id { get; set; }
+    public OfferId OfferId { get; set; }
 
     public OfferResponse Offer { get; set; }
     public bool Responded { get; set; }
@@ -73,7 +70,7 @@ public class IndexModel : BasePageModel
     {
         if (OfferResponse == "Unset")
         {
-            ModelState.AddModelError(nameof(OfferResponse), "You must either Accept or Decline the offer of enrolment to continue.");
+            ModelState.AddModelError(nameof(OfferResponse), "You must either Accept or Decline the enrolment form to continue.");
 
             IActionResult redirect = await PreparePage(cancellationToken);
             return redirect;
@@ -104,7 +101,7 @@ public class IndexModel : BasePageModel
         }
 
         RecordParentResponseToOfferCommand command = new(
-            Id,
+            OfferId,
             OfferResponse == "Accept" ? ResponseStatus.Accepted : ResponseStatus.Declined,
             CourtOrders == "Yes",
             HealthConditions == "Yes",
@@ -112,7 +109,7 @@ public class IndexModel : BasePageModel
 
         _logger
             .ForContext(nameof(RecordParentResponseToOfferCommand), command, true)
-            .Information("Requested to record parent response to Offer by user {User}", _currentUserService.UserName);
+            .Information("Requested to record parent response to Enrolment Form by user {User}", _currentUserService.UserName);
 
         Result result = await _mediator.Send(command, cancellationToken);
 
@@ -121,7 +118,7 @@ public class IndexModel : BasePageModel
             _logger
                 .ForContext(nameof(RecordParentResponseToOfferCommand), command, true)
                 .ForContext(nameof(Error), result.Error, true)
-                .Warning("Failed to record parent response to Offer by user {User}", _currentUserService.UserName);
+                .Warning("Failed to record parent response to Enrolment Form by user {User}", _currentUserService.UserName);
 
             IActionResult redirect = await PreparePage(cancellationToken);
             return redirect;
@@ -132,16 +129,11 @@ public class IndexModel : BasePageModel
 
     private async Task<IActionResult> PreparePage(CancellationToken cancellationToken = default)
     {
-        if (!Guid.TryParse(OfferToken, out var offerGuid))
-            return RedirectToExpired();
-
-        Id = OfferId.FromValue(offerGuid);
-
-        GetOfferForResponseQuery command = new(Id);
+        GetOfferForResponseQuery command = new(OfferId);
 
         _logger
             .ForContext(nameof(GetOfferForResponseQuery), command, true)
-            .Information("Requested to retrieve Offer by user {User}", _currentUserService.UserName);
+            .Information("Requested to retrieve Enrolment Form by user {User}", _currentUserService.UserName);
 
         Result<OfferResponse> offer = await _mediator.Send(command, cancellationToken);
 
@@ -150,7 +142,7 @@ public class IndexModel : BasePageModel
             _logger
                 .ForContext(nameof(GetOfferForResponseQuery), command, true)
                 .ForContext(nameof(Error), offer.Error, true)
-                .Warning("Failed to retrieve Offer by user {User}", _currentUserService.UserName);
+                .Warning("Failed to retrieve Enrolment Form by user {User}", _currentUserService.UserName);
 
             return RedirectToExpired();
         }

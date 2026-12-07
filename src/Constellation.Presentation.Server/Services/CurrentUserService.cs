@@ -1,5 +1,6 @@
 ﻿namespace Constellation.Presentation.Server.Services;
 
+using Application.Domains.EnrolmentContext.Helpers;
 using Application.Models.Auth;
 using Core.Abstractions.Services;
 using Core.Models.StaffMembers.Identifiers;
@@ -28,24 +29,16 @@ public class CurrentUserService : ICurrentUserService
     public async Task<Guid?> GetUserId()
     {
         HttpContext? ctx = _httpContextAccessor.HttpContext;
-
         if (ctx is null)
             return null;
 
-        AuthenticateResult portalResult = await ctx.AuthenticateAsync("EnrolmentsPortal");
-        if (portalResult.Succeeded)
-        {
-            string? userIdString = portalResult.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
-            if (string.IsNullOrWhiteSpace(userIdString))
-                return null;
+        AuthenticateResult result = await ctx.AuthenticateAsync(EnrolmentsIdentityConstants.AuthenticationScheme);
+        if (!result.Succeeded)
+            return null;
 
-            bool guidConversion = Guid.TryParse(userIdString, out var userId);
+        string? value = result.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
 
-            if (guidConversion)
-                return userId;
-        }
-
-        return null;
+        return Guid.TryParse(value, out Guid userId) ? userId : null;
     }
 
     public string UserName => Identify();
@@ -87,9 +80,6 @@ public class CurrentUserService : ICurrentUserService
             && User.Claims.FirstOrDefault(claim => claim.Type == ClaimTypes.Surname) is not null)
             return $"{User.Claims.First(claim => claim.Type == ClaimTypes.GivenName).Value} {User.Claims.First(claim => claim.Type == ClaimTypes.Surname).Value}";
         
-        if (ctx.Items.TryGetValue("OfferToken", out var token) && token is string offerToken)
-            return $"Anonymous via offer token {offerToken}";
-        
-        return "Anonymous";
+       return "Unknown";
     }
 }

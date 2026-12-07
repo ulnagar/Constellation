@@ -10,6 +10,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using OfficeOpenXml.FormulaParsing.LexicalAnalysis;
+using Presentation.Shared.Extensions;
 using Serilog;
 
 [AllowAnonymous]
@@ -30,6 +31,7 @@ public class ConfirmModel : PageModel
         _signInManager = signInManager;
         _unitOfWork = unitOfWork;
         _logger = logger
+            .ForEnrolmentsPortal()
             .ForContext<IAuthService>();
     }
 

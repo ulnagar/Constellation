@@ -8,7 +8,7 @@ public class CurrentUserService : ICurrentUserService
 {
     public Task<Guid?> GetUserId() => Task.FromResult<Guid?>(null);
 
-    public string? UserName => "HANGFIRE";
+    public string UserName => "HANGFIRE";
 
     public string EmailAddress => "system@aurora.nsw.edu.au";
 
