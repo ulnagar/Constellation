@@ -242,7 +242,6 @@ public static class ServicesRegistration
         services.AddScoped<IAuthorizationHandler, HasAdminUserPrivileges>();
         services.AddScoped<IAuthorizationHandler, HasActiveStaffRecord>();
         services.AddScoped<IAuthorizationHandler, IsActiveStudent>();
-        services.AddScoped<IAuthorizationHandler, IsParentLinkedToApplicationByRoute>();
 
         return services;
     }
