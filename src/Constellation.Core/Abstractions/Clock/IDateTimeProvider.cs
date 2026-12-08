@@ -17,4 +17,6 @@ public interface IDateTimeProvider
     DateOnly GetLastDayOfYear(int year);
 
     TimeZoneInfo SydneyTZ { get; }
+
+    string Format(DateTimeOffset value);
 }

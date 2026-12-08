@@ -8,5 +8,5 @@ public sealed record RequestContactRemovalCommand(
     SchoolContactRoleId RoleId,
     string Comment,
     string CancelledBy,
-    string CancelledAt)
+    DateTimeOffset CancelledAt)
     : ICommand;

@@ -22,4 +22,8 @@ public class DateTimeProvider : IDateTimeProvider
     public DateOnly GetLastDayOfYear(int year) => new DateOnly(year, 12, 31);
 
     public TimeZoneInfo SydneyTZ => TimeZoneInfo.FindSystemTimeZoneById("Australia/Sydney");
+
+    public string Format(DateTimeOffset value) =>
+        TimeZoneInfo.ConvertTime(value, SydneyTZ)
+            .ToString("d MMM yyyy, h:mm tt", CultureInfo.GetCultureInfo("en-AU"));
 }

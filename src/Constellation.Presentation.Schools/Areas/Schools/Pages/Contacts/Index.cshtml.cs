@@ -102,7 +102,7 @@ public class IndexModel : BasePageModel
             viewModel.AssignmentId,
             viewModel.Comment,
             _currentUserService.UserName,
-            string.Empty);
+            DateTimeOffset.UtcNow);
 
         _logger.Information("Requested to remove school contact by user {user} with record {@command}", _currentUserService.UserName, command);
 
