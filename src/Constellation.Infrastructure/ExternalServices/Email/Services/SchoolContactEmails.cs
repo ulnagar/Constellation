@@ -115,12 +115,12 @@ public sealed partial class Service : IEmailService
         SchoolContact contact,
         SchoolContactRole role,
         string cancelledBy,
-        string cancelledAt,
+        DateTimeOffset cancelledAt,
         string comment)
     {
         string viewModel = "<p>A school contact change has been requested:</p>";
         viewModel += $"<p><strong>{contact.DisplayName}</strong> should be removed as <strong>{role.Role}</strong> at <strong>{role.SchoolName}</strong></p>";
-        viewModel += $"<p>This change was requested by <strong>{cancelledBy}</strong> on <strong>{cancelledAt}</strong> with the comment:</p>";
+        viewModel += $"<p>This change was requested by <strong>{cancelledBy}</strong> on <strong>{_dateTime.Format(cancelledAt)}</strong> with the comment:</p>";
         viewModel += $"<p><strong>{comment}<strong></p>";
 
         return await BuildAndSendEmail(

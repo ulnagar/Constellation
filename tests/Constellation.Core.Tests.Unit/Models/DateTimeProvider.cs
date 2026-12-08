@@ -1,6 +1,7 @@
 ﻿namespace Constellation.Core.Tests.Unit.Models;
 
 using Abstractions.Clock;
+using System.Globalization;
 
 internal class DateTimeProvider : IDateTimeProvider
 {
@@ -16,4 +17,8 @@ internal class DateTimeProvider : IDateTimeProvider
     public DateOnly GetLastDayOfYear(int year) => new(year, 12, 31);
 
     public TimeZoneInfo SydneyTZ => TimeZoneInfo.FindSystemTimeZoneById("Australia/Sydney");
+
+    public string Format(DateTimeOffset value) =>
+        TimeZoneInfo.ConvertTime(value, SydneyTZ)
+            .ToString("d MMM yyyy, h:mm tt", CultureInfo.GetCultureInfo("en-AU"));
 }

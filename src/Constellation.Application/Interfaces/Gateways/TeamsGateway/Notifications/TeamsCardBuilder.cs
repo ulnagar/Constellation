@@ -250,7 +250,7 @@ public sealed class TeamsCardBuilder
                 ["width"] = "stretch",
                 ["items"] = new JsonArray
                 {
-                    TextBlock(Escape(cell), weight: bold ? "Bolder" : null, size: "Small", color: cellColors[index])
+                    TextBlock(OrDash(cell), weight: bold ? "Bolder" : null, size: "Small", color: cellColors[index])
                 }
             });
 

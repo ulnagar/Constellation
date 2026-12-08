@@ -18,6 +18,7 @@ internal sealed class SendNotificationToSchoolAdminOfSelfRegisteredContact
 {
     private readonly ISchoolContactRepository _contactRepository;
     private readonly IEmailService _emailService;
+    private readonly ITeamsNotificationService _notificationService;
     private readonly IDateTimeProvider _dateTime;
     private readonly ILogger _logger;
 
@@ -25,11 +26,13 @@ internal sealed class SendNotificationToSchoolAdminOfSelfRegisteredContact
         ISchoolContactRepository contactRepository,
         IDateTimeProvider dateTime,
         IEmailService emailService,
+        ITeamsNotificationService notificationService,
         ILogger logger)
     {
         _contactRepository = contactRepository;
         _dateTime = dateTime;
         _emailService = emailService;
+        _notificationService = notificationService;
         _logger = logger;
     }
 
@@ -62,6 +65,8 @@ internal sealed class SendNotificationToSchoolAdminOfSelfRegisteredContact
 
             return;
         }
+
+        await _notificationService.SendSchoolContactAddedNotification(contact, role, cancellationToken);
 
         // Send email to school requesting removal
         await _emailService.SendSchoolContactAddedNotification(contact, role);

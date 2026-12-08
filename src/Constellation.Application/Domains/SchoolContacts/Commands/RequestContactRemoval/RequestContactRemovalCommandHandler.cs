@@ -16,15 +16,18 @@ internal sealed class RequestContactRemovalCommandHandler
 {
     private readonly ISchoolContactRepository _contactRepository;
     private readonly IEmailService _emailService;
+    private readonly ITeamsNotificationService _notificationService;
     private readonly ILogger _logger;
 
     public RequestContactRemovalCommandHandler(
         ISchoolContactRepository contactRepository,
         IEmailService emailService,
+        ITeamsNotificationService notificationService,
         ILogger logger) 
     {
         _contactRepository = contactRepository;
         _emailService = emailService;
+        _notificationService = notificationService;
         _logger = logger.ForContext<RequestContactRemovalCommand>();
     }
     
@@ -53,6 +56,8 @@ internal sealed class RequestContactRemovalCommandHandler
 
             return Result.Failure(SchoolContactRoleErrors.NotFound(request.RoleId));
         }
+
+        await _notificationService.SendSchoolContactDeletionRequestedNotification(contact, role, request.CancelledAt, request.CancelledBy, request.Comment, cancellationToken);
 
         return await _emailService.SendSchoolContactRemovalRequest(contact, role, request.CancelledBy, request.CancelledAt, request.Comment);
     }

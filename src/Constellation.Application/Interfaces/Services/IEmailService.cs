@@ -113,7 +113,7 @@ public interface IEmailService
     // School Contact Emails
     Task SendWelcomeEmailToCoordinator(List<EmailRecipient> recipients, string schoolName, CancellationToken cancellationToken = default);
     Task SendWelcomeEmailToSciencePracTeacher(List<EmailRecipient> recipients, string schoolName, CancellationToken cancellationToken = default);
-    Task<Result> SendSchoolContactRemovalRequest(SchoolContact contact, SchoolContactRole role, string cancelledBy, string cancelledAt, string comment);
+    Task<Result> SendSchoolContactRemovalRequest(SchoolContact contact, SchoolContactRole role, string cancelledBy, DateTimeOffset cancelledAt, string comment);
     Task SendSchoolContactAddedNotification(SchoolContact contact, SchoolContactRole role);
 
     // Science Prac Emails
