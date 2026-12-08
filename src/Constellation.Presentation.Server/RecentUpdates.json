@@ -1,5 +1,10 @@
 [
   {
+    "Datestamp": "2026-12-09 09:00",
+    "Title": "Teams Notifications",
+    "Body": "Add notifications to be sent to Teams for changes to Partner School contacts"
+  },
+  {
     "Datestamp": "2026-09-25 09:00",
     "Title": "Attendance Plans",
     "Body": "Update Attendance Plans to include Stage 6 students, and accelerated students across multiple timetables"

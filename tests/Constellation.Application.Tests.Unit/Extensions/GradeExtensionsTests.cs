@@ -7,13 +7,13 @@ public class GradeExtensionsTests
 {
 
     [Fact]
-    public void AsName_ShouldReturnZeroFilledString_WhenProvidedWithGradeWithSingleDigit()
+    public void AsZeroFilledName_ShouldReturnZeroFilledString_WhenProvidedWithGradeWithSingleDigit()
     {
 		// Arrange
 		var sut = Grade.Y06;
 
 		// Act
-		var result = sut.AsName();
+		var result = sut.AsZeroFilledName();
 
 		// Assert
 		result.Should().Be("Year 06");
