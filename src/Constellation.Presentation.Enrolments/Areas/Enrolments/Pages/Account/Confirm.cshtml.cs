@@ -56,9 +56,7 @@ public class ConfirmModel : PageModel
             if (!valid)
                 return InvalidLink("Invalid Magic Link Token", user);
         }
-
-        user.AddLogin(DateTime.UtcNow, LoginStatus.Success);
-        await _signInManager.SignInAsync(user, isPersistent: true);
+                await _signInManager.SignInAsync(user, isPersistent: true);
         await _unitOfWork.CompleteAsync();
 
         return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });

@@ -26,4 +26,12 @@ public static class EnrolmentParentErrors
     public static readonly Error MultipleParentsWithSameEmail = new(
         "Enrolment.Parent.MultipleParentsWithSameEmail",
         "There are more than one parents present with the same email address");
+
+    public static readonly Error NoneFound = new(
+        "Enrolment.Parent.NoneFound",
+        "Could not find any parents");
+
+    public static readonly Error TooMany = new(
+        "Enrolment.Parent.TooMany",
+        "Found too many matching parents");
 }

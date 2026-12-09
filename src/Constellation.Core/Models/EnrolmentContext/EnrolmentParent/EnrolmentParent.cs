@@ -1,6 +1,7 @@
 ﻿namespace Constellation.Core.Models.EnrolmentContext.EnrolmentParent;
 
 using EnrolmentStudent;
+using EnrolmentUser;
 using Identifiers;
 using Primitives;
 using ValueObjects;
@@ -34,6 +35,8 @@ public sealed class EnrolmentParent : AggregateRoot
 
     public EnrolmentParentId Id { get; private set; }
     public Guid? EnrolmentUserId { get; private set; }
+    public EnrolmentUser User { get; set; }
+
     public Name Name { get; private set; }
     public EmailAddress Email { get; private set; }
     public PhoneNumber PhoneNumber { get; private set; }
@@ -65,10 +68,10 @@ public sealed class EnrolmentParent : AggregateRoot
     public void UpdateParentName(Name parentName)
         => Name = parentName;
 
-    public void UpdateParentEmail(EmailAddress parentEmail) 
+    public void UpdateParentEmail(EmailAddress parentEmail)
         => Email = parentEmail;
 
-    public void UpdateParentPhone(PhoneNumber parentPhone) 
+    public void UpdateParentPhone(PhoneNumber parentPhone)
         => PhoneNumber = parentPhone;
 
     public void UpdateMailingAddress(MailingAddress address)

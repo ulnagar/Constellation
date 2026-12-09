@@ -44,7 +44,6 @@ public static class AuthServiceExtensions
                 options.Cookie.SameSite = SameSiteMode.Lax;
                 options.LoginPath = "/Enrolments/Account/Login";
                 options.LogoutPath = "/Enrolments/Account/Logout";
-                options.AccessDeniedPath = "/Enrolments/Account/AccessDenied";
                 options.ExpireTimeSpan = TimeSpan.FromDays(14);
                 options.SlidingExpiration = true;
 
@@ -62,6 +61,12 @@ public static class AuthServiceExtensions
                     }
 
                     return defaultRedirectToLogin(context);
+                };
+
+                options.Events.OnRedirectToAccessDenied = context =>
+                {
+                    context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    return Task.CompletedTask;
                 };
             });
 

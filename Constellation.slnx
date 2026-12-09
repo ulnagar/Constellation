@@ -10,6 +10,10 @@
   <Folder Name="/docs/configuration/">
     <File Path=".editorconfig" />
   </Folder>
+  <Folder Name="/docs/diagrams/">
+    <File Path="Enrolments User Flow.md" />
+    <File Path="mermaid guide.md" />
+  </Folder>
   <Folder Name="/docs/resources/">
     <File Path="docs/Resources/A04.svg" />
     <File Path="docs/Resources/logo.svg" />

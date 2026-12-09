@@ -44,13 +44,26 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
         return Result.Success();
     }
 
-    public Result ConfirmEmailChange()
+    public Result ConfirmEmail()
     {
-        if (PendingEmail != EmailAddress.None)
-            PendingEmail = EmailAddress.None;
+        Email = PendingEmail.Email;
+        EmailConfirmed = true;
+        PendingEmail = EmailAddress.None;
 
         RaiseDomainEvent(new EnrolmentUserEmailConfirmedDomainEvent(new(), Id));
 
+        return Result.Success();
+    }
+
+    public Result ConfirmEmailChange()
+    {
+        if (PendingEmail == EmailAddress.None)
+            return Result.Failure(EnrolmentUserErrors.EmailRequired);
+
+        Email = PendingEmail.Email;
+        EmailConfirmed = true;
+        PendingEmail = EmailAddress.None;
+        
         return Result.Success();
     }
 
@@ -68,8 +81,12 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
 
     public Result ConfirmPhoneChange()
     {
-        if (PendingPhone != Core.ValueObjects.PhoneNumber.Empty)
-            PendingPhone = Core.ValueObjects.PhoneNumber.Empty;
+        if (PendingPhone == Core.ValueObjects.PhoneNumber.Empty)
+            return Result.Failure(EnrolmentUserErrors.PhoneRequired);
+
+        PhoneNumber = PendingPhone.ToString(ValueObjects.PhoneNumber.Format.None);
+        PhoneNumberConfirmed = true;
+        PendingPhone = Core.ValueObjects.PhoneNumber.Empty;
 
         return Result.Success();
     }

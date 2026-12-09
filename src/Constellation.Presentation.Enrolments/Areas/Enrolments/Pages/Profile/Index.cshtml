@@ -1,4 +1,67 @@
 ﻿@page
+@using Constellation.Core.ValueObjects
 @model Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Profile.IndexModel
 @{
 }
+
+<h2>User Profile</h2>
+
+<hr />
+
+<div class="card mb-4">
+    <div class="card-header fw-semibold">Contact details</div>
+    
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="w-100">
+                <label class="form-label fw-bold">First Name</label>
+                <div>@Model.Parent.Name.PreferredName</div>
+            </div>
+            <div class="w-100">
+                <label class="form-label fw-bold">Last Name</label>
+                <div>@Model.Parent.Name.LastName</div>
+            </div>
+            <div class="w-100">
+                <label class="form-label fw-bold">Email Address</label>
+                <div>@Model.Parent.Email</div>
+            </div>
+            <div class="w-100">
+                <label class="form-label fw-bold">Mobile Number</label>
+                <div>@Model.Parent.PhoneNumber.ToString(PhoneNumber.Format.Mobile)</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="list-group list-group-flush">
+        <a asp-page="/Profile/EditDetails" asp-area="Enrolments" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            Edit details <span aria-hidden="true">›</span>
+        </a>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header fw-semibold">Account details</div>
+    
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="w-100">
+                <label class="form-label fw-bold">Email Login</label>
+                <div>Enabled</div>
+            </div>
+            <div class="w-100">
+                <label class="form-label fw-bold">Sms Token Login</label>
+                <div>Enabled / Disabled</div>
+            </div>
+            <div class="w-100">
+                <label class="form-label fw-bold">Passkey Login</label>
+                <div>Enabled / Disabled</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="list-group list-group-flush">
+        <a asp-page="/Profile/ManagePasskeys" asp-area="Enrolments" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+            Manage Passkeys <span aria-hidden="true">›</span>
+        </a>
+    </div>
+</div>

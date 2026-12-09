@@ -42,7 +42,7 @@ public class EnrolmentFormModel : BasePageModel
     }
 
     [BindProperty(SupportsGet = true)]
-    public OfferId OfferId { get; set; }
+    public OfferId Id { get; set; }
 
     public OfferResponse Offer { get; set; }
     public bool Responded { get; set; }
@@ -101,7 +101,7 @@ public class EnrolmentFormModel : BasePageModel
         }
 
         RecordParentResponseToOfferCommand command = new(
-            OfferId,
+            Id,
             OfferResponse == "Accept" ? ResponseStatus.Accepted : ResponseStatus.Declined,
             CourtOrders == "Yes",
             HealthConditions == "Yes",
@@ -129,7 +129,7 @@ public class EnrolmentFormModel : BasePageModel
 
     private async Task<IActionResult> PreparePage(CancellationToken cancellationToken = default)
     {
-        GetOfferForResponseQuery command = new(OfferId);
+        GetOfferForResponseQuery command = new(Id);
 
         _logger
             .ForContext(nameof(GetOfferForResponseQuery), command, true)

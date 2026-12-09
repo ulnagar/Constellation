@@ -6,6 +6,10 @@ using System;
 
 public static class AuthErrors
 {
+    public static readonly Error UnknownUser = new(
+        "Auth.UnknownUser",
+        "Cannot identify the current user");
+
     public static Func<Guid, Error> RoleNotFound = roleId => new(
         "Auth.Role.NotFound",
         $"The role with ID '{roleId}' was not found.");
