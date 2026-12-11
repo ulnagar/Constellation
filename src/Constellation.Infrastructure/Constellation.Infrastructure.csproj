@@ -41,6 +41,7 @@
     <PackageReference Include="System.DirectoryServices" />
     <PackageReference Include="System.DirectoryServices.AccountManagement" />
     <PackageReference Include="System.Management.Automation" />
+    <PackageReference Include="System.Net.Http.WinHttpHandler" />
     <PackageReference Include="System.Security.Cryptography.Xml" />
   </ItemGroup>
 
