@@ -32,7 +32,7 @@ public class IndexModel : BasePageModel
             .ForContext<IndexModel>();
     }
 
-    public ParentDetailsResponse Parent { get; set; }
+    public ParentDetailsResponse? Parent { get; set; }
 
     public async Task OnGet()
     {

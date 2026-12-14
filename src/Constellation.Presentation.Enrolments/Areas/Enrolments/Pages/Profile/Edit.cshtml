@@ -1,0 +1,41 @@
+﻿@page
+@model Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Profile.EditModel
+@{
+}
+
+<h2>Edit Profile</h2>
+
+<hr />
+
+
+<form method="post">
+    <input asp-for="ParentId" type="hidden"/>
+    <fieldset class="border rounded-3 p-3 mb-4">
+        <legend class="float-none w-auto px-2 fs-6 fw-semibold">Contact details</legend>
+
+        <div class="row g-3">
+            <div class="w-100">
+                <label asp-for="FirstName" class="form-label fw-bold">First Name</label>
+                <input asp-for="FirstName" class="form-control"/>
+            </div>
+            <div class="w-100">
+                <label asp-for="LastName" class="form-label fw-bold">Last Name</label>
+                <input asp-for="LastName" class="form-control"/>
+            </div>
+            <div class="w-100">
+                <label asp-for="Email" class="form-label fw-bold"></label>
+                <input asp-for="Email" class="form-control"/>
+            </div>
+            <div class="w-100">
+                <label asp-for="Mobile" class="form-label fw-bold"></label>
+                <input asp-for="Mobile" class="form-control"/>
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="row">
+        <div class="col">
+            <input type="submit" value="Save" class="btn btn-lg btn-success"/>
+        </div>
+    </div>
+</form>
