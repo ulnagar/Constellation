@@ -87,6 +87,8 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
         PhoneNumberConfirmed = true;
         PendingPhone = Core.ValueObjects.PhoneNumber.Empty;
 
+        RaiseDomainEvent(new EnrolmentUserPhoneConfirmedDomainEvent(new(), Id));
+
         return Result.Success();
     }
 

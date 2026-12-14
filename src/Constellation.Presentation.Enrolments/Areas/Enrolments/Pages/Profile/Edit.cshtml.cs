@@ -1,5 +1,6 @@
 namespace Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Profile;
 
+using Application.Domains.EnrolmentContext.EnrolmentParent.Commands.UpdateEnrolmentParent;
 using Constellation.Application.Common.PresentationModels;
 using Constellation.Application.Domains.EnrolmentContext.EnrolmentParent.Queries.GetParentDetailsByUserId;
 using Constellation.Application.Models.Auth;

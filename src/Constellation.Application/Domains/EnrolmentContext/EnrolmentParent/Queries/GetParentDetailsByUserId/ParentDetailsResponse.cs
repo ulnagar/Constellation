@@ -11,6 +11,7 @@ public sealed record ParentDetailsResponse(
     Name Name,
     EmailAddress Email,
     PhoneNumber PhoneNumber,
+    bool PendingPhoneChange,
     MailingAddress? MailingAddress,
     IReadOnlyList<ParentDetailsResponse.Student> Students,
     IReadOnlyList<ParentDetailsResponse.Passkey> Passkeys)

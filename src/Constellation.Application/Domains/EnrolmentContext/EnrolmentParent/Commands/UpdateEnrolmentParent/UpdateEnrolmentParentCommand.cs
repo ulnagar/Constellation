@@ -9,5 +9,5 @@ public sealed record UpdateEnrolmentParentCommand(
     string FirstName,
     string LastName,
     EmailAddress Email,
-    PhoneNumber? Mobile)
+    PhoneNumber Mobile)
     : ICommand;

@@ -1,7 +1,7 @@
 ﻿namespace Constellation.Core.Models.EnrolmentContext.EnrolmentUser.Events;
 
-using Constellation.Core.DomainEvents;
-using Constellation.Core.Models.Identifiers;
+using DomainEvents;
+using Identifiers;
 using System;
 
 public sealed record EnrolmentUserEmailConfirmedDomainEvent(

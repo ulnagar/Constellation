@@ -36,6 +36,13 @@
         <a asp-page="/Profile/Edit" asp-area="Enrolments" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
             Edit details <span aria-hidden="true">›</span>
         </a>
+        
+        @if (Model.Parent?.PendingPhoneChange ?? false)
+        {
+            <a asp-page="/Profile/ConfirmPhone" asp-area="Enrolments" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                Confirm Mobile Number change <span aria-hidden="true">›</span>
+            </a>
+        }
     </div>
 </div>
 
@@ -50,7 +57,7 @@
             </div>
             <div class="w-100">
                 <label class="form-label fw-bold">Sms Token Login</label>
-                <div>Enabled / Disabled</div>
+                <div>Enabled / Disabled / Pending Change</div>
             </div>
             <div class="w-100">
                 <label class="form-label fw-bold">Passkey Login</label>

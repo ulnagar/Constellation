@@ -4,7 +4,9 @@ using Abstractions.Messaging;
 using Core.Models.EnrolmentContext.EnrolmentParent.Errors;
 using Core.Models.EnrolmentContext.EnrolmentParent.Repositories;
 using Core.Models.EnrolmentContext.EnrolmentUser;
+using Core.Models.EnrolmentContext.EnrolmentUser.Errors;
 using Core.Shared;
+using Core.ValueObjects;
 using Microsoft.AspNetCore.Identity;
 using Serilog;
 
@@ -35,14 +37,51 @@ internal sealed class UpdateEnrolmentParentCommandHandler
             _logger
                 .ForContext(nameof(UpdateEnrolmentParentCommand), request, true)
                 .ForContext(nameof(Error), EnrolmentParentErrors.NotFound(request.ParentId), true)
-                .Warning("Failed to update enrolment parent. Parent not found.");
+                .Warning("Failed to update enrolment parent");
 
             return Result.Failure(EnrolmentParentErrors.NotFound(request.ParentId));
         }
 
-        if (parent.Email != request.Email)
+        if (parent.EnrolmentUserId.HasValue)
         {
+            var user = await _userManager.FindByIdAsync(parent.EnrolmentUserId.Value.ToString());
 
+            if (user is null)
+            {
+                _logger
+                    .ForContext(nameof(UpdateEnrolmentParentCommand), request, true)
+                    .ForContext(nameof(Error), EnrolmentUserErrors.NotFound(parent.EnrolmentUserId.Value), true)
+                    .Warning("Failed to update enrolment parent");
+
+                return Result.Failure(EnrolmentUserErrors.NotFound(parent.EnrolmentUserId.Value));
+            }
+
+            if (parent.Email != request.Email)
+            {
+                // Start email update process for account
+
+                Result emailChange = user.RequestEmailChange(request.Email);
+
+                if (emailChange.IsFailure)
+                {
+                    _logger
+                        .ForContext(nameof(UpdateEnrolmentParentCommand), request, true)
+                        .ForContext(nameof(EmailAddress), request.Email, true)
+                        .ForContext(nameof(Error), emailChange.Error, true)
+                        .Warning("Failed to update enrolment parent");
+
+                    return Result.Failure(emailChange.Error);
+                }
+
+
+            }
+
+            if (parent.PhoneNumber != request.Mobile && request.Mobile != PhoneNumber.Empty)
+            {
+                // Start phone number update process for account
+
+                user.RequestPhoneChange(request.Mobile);
+            }
         }
     }
 }

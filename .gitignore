@@ -394,3 +394,8 @@ docker-compose.yml
 /src/Constellation.Portal.Schools.Client/wwwroot/private/font-awesome
 /src/Constellation.Presentation.Server/wwwroot/private/*
 /src/Constellation.Infrastructure.HangfireServer/docker-compose-test.yml
+
+# Simple Tab Saver VS extension saved tab layouts directory
+.tablayouts/
+.tablayouts/.backups/
+.tablayouts/.personal/
