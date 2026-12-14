@@ -18,7 +18,7 @@ namespace Constellation.Infrastructure.Persistence.EnrolmentContext.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.14")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -183,6 +183,8 @@ namespace Constellation.Infrastructure.Persistence.EnrolmentContext.Migrations
                         });
 
                     b.HasKey("Id");
+
+                    b.HasIndex("EnrolmentUserId");
 
                     b.ToTable("Parents", (string)null);
                 });
@@ -712,6 +714,10 @@ namespace Constellation.Infrastructure.Persistence.EnrolmentContext.Migrations
 
             modelBuilder.Entity("Constellation.Core.Models.EnrolmentContext.EnrolmentParent.EnrolmentParent", b =>
                 {
+                    b.HasOne("Constellation.Core.Models.EnrolmentContext.EnrolmentUser.EnrolmentUser", "User")
+                        .WithMany()
+                        .HasForeignKey("EnrolmentUserId");
+
                     b.OwnsOne("Constellation.Core.ValueObjects.MailingAddress", "MailingAddress", b1 =>
                         {
                             b1.Property<Guid>("EnrolmentParentId")
@@ -750,6 +756,8 @@ namespace Constellation.Infrastructure.Persistence.EnrolmentContext.Migrations
                         });
 
                     b.Navigation("MailingAddress");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Constellation.Core.Models.EnrolmentContext.EnrolmentUser.EnrolmentUserLoginAttempt", b =>

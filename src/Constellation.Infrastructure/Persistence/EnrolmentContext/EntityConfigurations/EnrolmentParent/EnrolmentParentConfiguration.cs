@@ -4,6 +4,7 @@ using ComplexTypes;
 using ConstellationContext.Converters;
 using Core.Models.EnrolmentContext.EnrolmentParent;
 using Core.Models.EnrolmentContext.EnrolmentUser;
+using Core.ValueObjects;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -37,5 +38,10 @@ internal sealed class EnrolmentParentConfiguration : IEntityTypeConfiguration<En
         builder
             .Navigation(entry => entry.Students)
             .AutoInclude();
+
+        builder
+            .OwnsOne(
+                entry => entry.MailingAddress,
+                owned => owned.ConfigureMailingAddress());
     }
 }

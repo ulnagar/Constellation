@@ -22,13 +22,6 @@
         "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
-    "IIS Express (LDEV)": {
-      "commandName": "IISExpress",
-      "launchBrowser": true,
-      "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development.local"
-      }
-    },
     "IIS Express (PROD)": {
       "commandName": "IISExpress",
       "launchBrowser": true,

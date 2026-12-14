@@ -30,7 +30,7 @@ public sealed class EnrolmentUserManager : UserManager<EnrolmentUser>
         if (!await VerifyUserTokenAsync(user, EnrolmentsIdentityConstants.EmailTokenProvider, EnrolmentsIdentityConstants.EmailConfirmationToken, token))
             return IdentityResult.Failed(ErrorDescriber.InvalidToken());
 
-        user.ConfirmEmailChange();
+        user.ConfirmEmail();
 
         return await UpdateAsync(user);
     }

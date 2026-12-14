@@ -46,7 +46,6 @@ public sealed class EnrolmentUser : IdentityUser<Guid>, IHasDomainEvents
 
     public Result ConfirmEmail()
     {
-        Email = PendingEmail.Email;
         EmailConfirmed = true;
         PendingEmail = EmailAddress.None;
 
