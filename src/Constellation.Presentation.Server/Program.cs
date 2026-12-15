@@ -22,7 +22,7 @@ builder.Services
     .AddApplication()
     .AddInfrastructure(builder.Configuration, builder.Environment)
     .AddConstellationAuth(builder.Configuration)
-    .AddEnrolmentsAuth()
+    .AddEnrolmentsAuth(builder.Configuration)
     .AddConstellationHangfire(builder.Configuration)
     .AddConstellationPresentation();
 

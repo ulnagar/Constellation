@@ -1,6 +1,7 @@
 ﻿namespace Constellation.Presentation.Server.Extensions;
 
 using Application.Domains.EnrolmentContext.Helpers;
+using Application.Interfaces.Configuration;
 using Constellation.Application.Models.Identity;
 using Constellation.Core.Models.Auth;
 using Constellation.Infrastructure.Identity.Authorization;
@@ -18,20 +19,24 @@ using Microsoft.IdentityModel.Protocols.OpenIdConnect;
 public static class AuthServiceExtensions
 {
     public static IServiceCollection AddEnrolmentsAuth(
-        this IServiceCollection services)
+        this IServiceCollection services,
+        IConfiguration configuration)
     {
         services.Configure<EnrolmentsTokenProviderOptions>(o =>
         {
             o.Name = "EnrolmentsDataProtectorTokenProvider";
             o.TokenLifespan = TimeSpan.FromHours(24);
         });
+
+        services.Configure<EnrolmentsAuthenticationConfiguration>(
+            configuration.GetSection(EnrolmentsAuthenticationConfiguration.Section));
             
         services
             .AddIdentityCore<EnrolmentUser>()
             .AddClaimsPrincipalFactory<EnrolmentPortalUserClaimPrincipalFactory>()
             .AddEntityFrameworkStores<EnrolmentDbContext>()
             .AddTokenProvider<EnrolmentsDataProtectorTokenProvider<EnrolmentUser>>(EnrolmentsIdentityConstants.EmailTokenProvider)
-            .AddTokenProvider<PhoneNumberTokenProvider<EnrolmentUser>>(EnrolmentsIdentityConstants.PhoneTokenProvider)
+            .AddTokenProvider<EnrolmentsPhoneNumberTokenProvider<EnrolmentUser>>(EnrolmentsIdentityConstants.PhoneTokenProvider)
             .AddUserManager<EnrolmentUserManager>()
             .AddSignInManager<EnrolmentSignInManager>();
 

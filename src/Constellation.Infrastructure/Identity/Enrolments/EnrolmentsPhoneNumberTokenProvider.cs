@@ -1,28 +1,11 @@
 ﻿namespace Constellation.Infrastructure.Identity.Enrolments;
 
+using Application.Interfaces.Configuration;
 using System.Buffers.Binary;
 using System.Security.Cryptography;
 using System.Text;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
-
-/// <summary>
-/// Options for <see cref="AlphanumericCodeTokenProvider{TUser}"/>.
-/// </summary>
-public sealed class AlphanumericCodeTokenProviderOptions
-{
-    /// <summary>
-    /// Base64-encoded HMAC secret, at least 32 bytes. Keep it in a secret store, not in source control.
-    /// Changing it invalidates every outstanding code.
-    /// </summary>
-    public string Secret { get; set; } = string.Empty;
-
-    /// <summary>
-    /// Length of one time window. A code is valid for the window it was issued in and the one after it,
-    /// so its lifetime is between one and two windows.
-    /// </summary>
-    public TimeSpan Window { get; set; } = TimeSpan.FromMinutes(5);
-}
 
 /// <summary>
 /// Issues six-character codes (no 0/O/1/I/L) derived from a server secret, the user id, the purpose and the
@@ -32,7 +15,7 @@ public sealed class AlphanumericCodeTokenProviderOptions
 /// The provider is stateless. That means a code is not single-use and failed attempts are not counted:
 /// callers must clear the pending change after success and rate-limit attempts themselves.
 /// </remarks>
-public sealed class AlphanumericCodeTokenProvider<TUser> : IUserTwoFactorTokenProvider<TUser>
+public sealed class EnrolmentsPhoneNumberTokenProvider<TUser> : IUserTwoFactorTokenProvider<TUser>
     where TUser : class
 {
     // 31 symbols, so six characters give 31^6 (about 887 million) combinations.
@@ -44,22 +27,19 @@ public sealed class AlphanumericCodeTokenProvider<TUser> : IUserTwoFactorTokenPr
     private readonly long _windowSeconds;
     private readonly TimeProvider _time;
 
-    public AlphanumericCodeTokenProvider(
-        IOptions<AlphanumericCodeTokenProviderOptions> options,
+    public EnrolmentsPhoneNumberTokenProvider(
+        IOptions<EnrolmentsAuthenticationConfiguration> options,
         TimeProvider? timeProvider = null)
     {
-        AlphanumericCodeTokenProviderOptions settings = options.Value;
-
-        if (string.IsNullOrWhiteSpace(settings.Secret))
-            throw new InvalidOperationException("AlphanumericCodeTokenProviderOptions.Secret is not configured.");
+        EnrolmentsAuthenticationConfiguration settings = options.Value;
 
         _secret = Convert.FromBase64String(settings.Secret);
 
         if (_secret.Length < 32)
-            throw new InvalidOperationException("AlphanumericCodeTokenProviderOptions.Secret must be at least 32 bytes.");
+            throw new InvalidOperationException("EnrolmentsAuthenticationConfiguration.Secret must be at least 32 bytes.");
 
         if (settings.Window < TimeSpan.FromSeconds(30))
-            throw new InvalidOperationException("AlphanumericCodeTokenProviderOptions.Window must be at least 30 seconds.");
+            throw new InvalidOperationException("EnrolmentsAuthenticationConfiguration.Window must be at least 30 seconds.");
 
         _windowSeconds = (long)settings.Window.TotalSeconds;
         _time = timeProvider ?? TimeProvider.System;
