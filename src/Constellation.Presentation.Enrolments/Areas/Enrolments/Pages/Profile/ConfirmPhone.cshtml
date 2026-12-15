@@ -1,0 +1,29 @@
+﻿@page
+@model Constellation.Presentation.Enrolments.Areas.Enrolments.Pages.Profile.ConfirmPhoneModel
+@{
+}
+
+<h2>Confirm Mobile Number</h2>
+
+<hr />
+
+<form asp-page="/Account/Confirm" asp-area="Enrolments" asp-page-handler="SmsChange" method="post">
+    <input asp-for="UserId" type="hidden" />
+    <fieldset class="border rounded-3 p-3 mb-4">
+        <div class="row g-3">
+            <div class="w-100">
+                <label class="form-label fw-bold">Token</label>
+                <input name="Token" class="form-control" />
+            </div>
+            <div class="w-100">
+                <span>Enter the code sent to @Model.PendingNumber.ToString() to confirm this is your Mobile Number</span>
+            </div>
+        </div>
+    </fieldset>
+
+    <div class="row">
+        <div class="col">
+            <input type="submit" value="Save" class="btn btn-lg btn-success" />
+        </div>
+    </div>
+</form>

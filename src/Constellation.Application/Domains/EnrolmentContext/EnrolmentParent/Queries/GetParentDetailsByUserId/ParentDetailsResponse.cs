@@ -8,10 +8,12 @@ using System;
 
 public sealed record ParentDetailsResponse(
     EnrolmentParentId ParentId,
+    Guid? UserId,
     Name Name,
     EmailAddress Email,
     PhoneNumber PhoneNumber,
     bool PendingPhoneChange,
+    PhoneNumber PendingPhone,
     MailingAddress? MailingAddress,
     IReadOnlyList<ParentDetailsResponse.Student> Students,
     IReadOnlyList<ParentDetailsResponse.Passkey> Passkeys)

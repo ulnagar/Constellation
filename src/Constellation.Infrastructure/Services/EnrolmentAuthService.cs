@@ -13,22 +13,25 @@ using Microsoft.AspNetCore.WebUtilities;
 using System;
 
 internal sealed class EnrolmentAuthService
-: IEnrolmentAuthService
+    : IEnrolmentAuthService
 {
     private readonly UserManager<EnrolmentUser> _userManager;
     private readonly SignInManager<EnrolmentUser> _signInManager;
     private readonly IEmailService _emailService;
+    private readonly ISMSService _smsService;
     private readonly ILogger _logger;
 
     public EnrolmentAuthService(
         UserManager<EnrolmentUser> userManager,
         SignInManager<EnrolmentUser> signInManager,
         IEmailService emailService,
+        ISMSService smsService,
         ILogger logger)
     {
         _userManager = userManager;
         _signInManager = signInManager;
         _emailService = emailService;
+        _smsService = smsService;
         _logger = logger
             .ForContext<EnrolmentAuthService>();
     }
@@ -78,9 +81,6 @@ internal sealed class EnrolmentAuthService
                 Name = name
             };
 
-            if (mobile != PhoneNumber.Empty)
-                user.PhoneNumber = mobile.ToString(PhoneNumber.Format.None);
-
             IdentityResult result = await _userManager.CreateAsync(user);
 
             if (!result.Succeeded)
@@ -93,9 +93,52 @@ internal sealed class EnrolmentAuthService
 
                 return Result.Failure(Error.FromIdentityResult(result));
             }
+
+            if (mobile != PhoneNumber.Empty)
+            {
+                Result mobileChange = await InitiatePhoneNumberChange(user, PhoneNumber.Empty, mobile, cancellationToken);
+
+                if (mobileChange.IsFailure)
+                {
+                    _logger
+                        .ForContext(nameof(Name), name, true)
+                        .ForContext(nameof(PhoneNumber), mobile, true)
+                        .ForContext(nameof(Error), mobileChange.Error, true)
+                        .Warning("Failed to create new user");
+
+                    return Result.Failure(mobileChange.Error);
+                }
+            }
         }
 
         return await SendEmailConfirmationToken(user, cancellationToken);
+    }
+
+    public async Task<Result> InitiateEmailAddressChange(
+        EnrolmentUser user,
+        EmailAddress oldEmail, 
+        EmailAddress newEmail,
+        CancellationToken cancellationToken = default)
+    {
+        
+    }
+
+    public async Task<Result> InitiatePhoneNumberChange(
+        EnrolmentUser user,
+        PhoneNumber oldPhone, 
+        PhoneNumber newPhone,
+        CancellationToken cancellationToken = default)
+    {
+        if (oldPhone != PhoneNumber.Empty)
+        {
+            // Send notice to old phone number
+        }
+
+        // Send token to new phone number
+
+        string token = await _userManager.GenerateChangePhoneNumberTokenAsync(user, string.Empty);
+
+        Result smsResult = await _smsService.
     }
 
     private async Task<Result> SendEmailConfirmationToken(
@@ -106,7 +149,33 @@ internal sealed class EnrolmentAuthService
 
         string link = QueryHelpers.AddQueryString(
             $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
-            new Dictionary<string, string?> { ["userId"] = user.Id.ToString(), ["token"] = token });
+            new Dictionary<string, string?> { ["handler"] = "EmailAddress", ["userId"] = user.Id.ToString(), ["token"] = token });
+
+        EmailAddress email = EmailAddress.FromValue(user.Email);
+
+        Result emailResult = await _emailService.SendRegistrationConfirmationEmail(user.Name, email, link, cancellationToken);
+
+        if (emailResult.IsFailure)
+        {
+            _logger
+                .ForContext(nameof(Name), user.Name, true)
+                .ForContext("Token", token)
+                .ForContext(nameof(Error), emailResult.Error, true)
+                .Error("Failed to send registration confirmation email");
+        }
+
+        return Result.Success();
+    }
+
+    private async Task<Result> SendEmailChangeToken(
+        EnrolmentUser user,
+        CancellationToken cancellationToken = default)
+    {
+        string token = await _userManager.GenerateChangeEmailTokenAsync(user, user.PendingEmail.Value);
+
+        string link = QueryHelpers.AddQueryString(
+            $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
+            new Dictionary<string, string?> { ["handler"] = "EmailChange", ["userId"] = user.Id.ToString(), ["token"] = token });
 
         EmailAddress email = EmailAddress.FromValue(user.Email);
 
@@ -133,7 +202,7 @@ internal sealed class EnrolmentAuthService
         // Create login url with embedded token
         string link = QueryHelpers.AddQueryString(
             $"{AppConstants.BaseUrl}/Enrolments/Account/Confirm",
-            new Dictionary<string, string?> { ["userId"] = user.Id.ToString(), ["token"] = token });
+            new Dictionary<string, string?> { ["handler"] = "EmailLogin", ["userId"] = user.Id.ToString(), ["token"] = token });
 
         EmailAddress email = EmailAddress.FromValue(user.Email);
 

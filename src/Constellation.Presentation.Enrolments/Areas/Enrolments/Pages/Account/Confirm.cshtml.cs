@@ -5,6 +5,7 @@ using Application.Extensions;
 using Application.Interfaces.Services;
 using Core.Models.Auth.Enums;
 using Core.Models.EnrolmentContext.EnrolmentUser;
+using Core.ValueObjects;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -35,7 +36,54 @@ public class ConfirmModel : PageModel
             .ForContext<IAuthService>();
     }
 
-    public async Task<IActionResult> OnGet(Guid userId, string token)
+    public async Task<IActionResult> OnGet(Guid userId, string token) => 
+        RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
+
+    public async Task<IActionResult> OnGetEmailAddress(Guid userId, string token)
+    {
+        EnrolmentUser? user = await _userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null)
+            return InvalidLink("Enrolment User Not Found", null);
+
+        if (user.EmailConfirmed)
+            return InvalidLink("Invalid Magic Link Token", user);
+
+        IdentityResult result = await _userManager.ConfirmEmailAsync(user, token);
+
+        if (!result.Succeeded)
+            return InvalidLink("Failed to Confirm Email", user);
+
+        user.AddLogin(DateTime.UtcNow, LoginStatus.Success);
+        await _signInManager.SignInAsync(user, isPersistent: true);
+        await _unitOfWork.CompleteAsync();
+
+        return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
+    }
+
+    public async Task<IActionResult> OnGetEmailChange(Guid userId, string token)
+    {
+        EnrolmentUser? user = await _userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null)
+            return InvalidLink("Enrolment User Not Found", null);
+
+        if (user.PendingEmail == EmailAddress.None)
+            return InvalidLink("Invalid Magic Link Token", user);
+
+        IdentityResult result = await _userManager.ChangeEmailAsync(user, string.Empty, token);
+
+        if (!result.Succeeded)
+            return InvalidLink("Failed to Confirm Email", user);
+
+        user.AddLogin(DateTime.UtcNow, LoginStatus.Success);
+        await _signInManager.SignInAsync(user, isPersistent: true);
+        await _unitOfWork.CompleteAsync();
+
+        return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
+    }
+
+    public async Task<IActionResult> OnGetEmailLogin(Guid userId, string token)
     {
         EnrolmentUser? user = await _userManager.FindByIdAsync(userId.ToString());
 
@@ -43,20 +91,15 @@ public class ConfirmModel : PageModel
             return InvalidLink("Enrolment User Not Found", null);
 
         if (!user.EmailConfirmed)
-        {
-            IdentityResult result = await _userManager.ConfirmEmailAsync(user, token);
+            return InvalidLink("Email is not confirmed", user);
 
-            if (!result.Succeeded)
-                return InvalidLink("Failed to Confirm Email", user);
-        }
-        else
-        {
-            bool valid = await _userManager.VerifyEmailLoginTokenAsync(user, token);
+        bool valid = await _userManager.VerifyEmailLoginTokenAsync(user, token);
+        
+        if (!valid)
+            return InvalidLink("Invalid Magic Link Token", user);
 
-            if (!valid)
-                return InvalidLink("Invalid Magic Link Token", user);
-        }
-                await _signInManager.SignInAsync(user, isPersistent: true);
+        user.AddLogin(DateTime.UtcNow, LoginStatus.Success);
+        await _signInManager.SignInAsync(user, isPersistent: true);
         await _unitOfWork.CompleteAsync();
 
         return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
@@ -74,7 +117,7 @@ public class ConfirmModel : PageModel
         return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
     }
 
-    public async Task<IActionResult> OnPostSmsToken(Guid userId, string token)
+    public async Task<IActionResult> OnPostSmsLogin(Guid userId, string token)
     {
         EnrolmentUser? user = await _userManager.FindByIdAsync(userId.ToString());
 
@@ -87,6 +130,25 @@ public class ConfirmModel : PageModel
             return InvalidToken("Invalid SMS Token", user);
 
         // Process the SMS token validation and login
+        user.AddLogin(DateTime.UtcNow, LoginStatus.SmsToken);
+        await _signInManager.SignInAsync(user, isPersistent: true);
+        await _unitOfWork.CompleteAsync();
+
+        return RedirectToPage("/Index", routeValues: new { area = "Enrolments" });
+    }
+
+    public async Task<IActionResult> OnPostSmsChange(Guid userId, string token)
+    {
+        EnrolmentUser? user = await _userManager.FindByIdAsync(userId.ToString());
+
+        if (user is null)
+            return InvalidToken("Enrolment User Not Found", null);
+
+        IdentityResult result = await _userManager.ChangePhoneNumberAsync(user, string.Empty, token);
+
+        if (!result.Succeeded)
+            return InvalidToken("Invalid SMS Token", user);
+
         user.AddLogin(DateTime.UtcNow, LoginStatus.SmsToken);
         await _signInManager.SignInAsync(user, isPersistent: true);
         await _unitOfWork.CompleteAsync();

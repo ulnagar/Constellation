@@ -161,4 +161,13 @@ public sealed class Service : ISMSService
 
         return await _gateway.SendSms(messageContent, cancellationToken);
     }
+
+    public async Task<Result> SendEnrolmentsChangeToken(
+        string token,
+        PhoneNumber phoneNumber,
+        CancellationToken cancellationToken = default)
+    {
+        string messageText = $"Aurora College - Enrolments Portal: A request has been made to link this phone number to an account. Please login at https://edu.nsw.link/aurora-enrol and use the code {token} to confirm the change.";
+
+    }
 }

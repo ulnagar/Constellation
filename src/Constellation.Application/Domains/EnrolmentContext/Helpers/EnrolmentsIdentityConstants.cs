@@ -11,7 +11,9 @@ public static class EnrolmentsIdentityConstants
 
     // Token Purposes
     public const string EmailConfirmationToken = "EnrolmentsEmailConfirmation";
+    public const string EmailChangeToken = "EnrolmentsEmailChange";
     public const string PhoneConfirmationToken = "EnrolmentsPhoneConfirmation";
+    public const string PhoneChangeToken = "EnrolmentsPhoneChange";
     public const string SmsLoginToken = "EnrolmentsSmsLogin";
     public const string EmailLoginToken = "EnrolmentsEmailLogin";
 }

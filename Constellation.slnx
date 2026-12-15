@@ -10,11 +10,7 @@
   <Folder Name="/docs/configuration/">
     <File Path=".editorconfig" />
   </Folder>
-  <Folder Name="/docs/diagrams/">
-    <File Path="docs/diagrams/Enrolments User Flow.md" />
-    <File Path="docs/diagrams/mermaid guide.md" />
-    <File Path="Enrolment User Update Flow.md" />
-  </Folder>
+  <Folder Name="/docs/diagrams/" Id="3d1517f3-f756-8532-c927-7fd1f48abe6f" />
   <Folder Name="/docs/resources/">
     <File Path="docs/Resources/A04.svg" />
     <File Path="docs/Resources/logo.svg" />

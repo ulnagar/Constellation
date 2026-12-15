@@ -175,7 +175,7 @@
 
 		@if (Model.Status == LoginModel.LoginStatus.PromptForToken)
 		{
-			<form asp-page-handler="ValidateSmsToken" method="post">
+			<form asp-page="/Account/Confirm" asp-area="Enrolments" asp-page-handler="SmsLogin" method="post">
 				<div class="form-box">
 					<div class="form-value">
 						<h2>Login</h2>

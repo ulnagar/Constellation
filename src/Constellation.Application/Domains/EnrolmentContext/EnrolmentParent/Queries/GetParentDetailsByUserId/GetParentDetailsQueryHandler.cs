@@ -92,10 +92,12 @@ internal sealed class GetParentDetailsByUserIdQueryHandler
 
         ParentDetailsResponse response = new(
             parent.Id,
+            user.Id,
             parent.Name,
             parent.Email,
             parent.PhoneNumber,
             user.PendingPhone != PhoneNumber.Empty,
+            user.PendingPhone,
             parent.MailingAddress,
             students,
             passkeys);

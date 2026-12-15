@@ -1,10 +1,13 @@
 ﻿namespace Constellation.Infrastructure.Identity.Enrolments;
 
 using Application.Domains.EnrolmentContext.Helpers;
+using Constellation.Core.Shared;
 using Core.Models.EnrolmentContext.EnrolmentUser;
+using Core.ValueObjects;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
+using Org.BouncyCastle.Operators;
 
 public sealed class EnrolmentUserManager : UserManager<EnrolmentUser>
 {
@@ -36,29 +39,63 @@ public sealed class EnrolmentUserManager : UserManager<EnrolmentUser>
     }
 
     public override Task<string> GenerateChangeEmailTokenAsync(EnrolmentUser user, string newEmail) =>
-        GenerateUserTokenAsync(user, EnrolmentsIdentityConstants.EmailTokenProvider, EnrolmentsIdentityConstants.EmailConfirmationToken);
+        GenerateUserTokenAsync(
+            user, 
+            EnrolmentsIdentityConstants.EmailTokenProvider, 
+            EmailPurpose(user.PendingEmail.Value));
 
     public override async Task<IdentityResult> ChangeEmailAsync(EnrolmentUser user, string newEmail, string token)
     {
-        if (!await VerifyUserTokenAsync(user, EnrolmentsIdentityConstants.EmailTokenProvider, EnrolmentsIdentityConstants.EmailConfirmationToken, token))
+        if (!await VerifyUserTokenAsync(
+                user, 
+                EnrolmentsIdentityConstants.EmailTokenProvider, 
+                EmailPurpose(user.PendingEmail.Value),
+                token))
             return IdentityResult.Failed(ErrorDescriber.InvalidToken());
 
-        user.ConfirmEmailChange();
+        Result result = user.ConfirmEmailChange();
+        if (result.IsFailure)
+            return IdentityResult.Failed(ErrorDescriber.InvalidEmail(newEmail));
+
+        user.SecurityStamp = Guid.NewGuid().ToString();
         
         return await UpdateAsync(user);
     }
 
     public override Task<string> GenerateChangePhoneNumberTokenAsync(EnrolmentUser user, string phoneNumber) =>
-        GenerateUserTokenAsync(user, EnrolmentsIdentityConstants.PhoneTokenProvider, EnrolmentsIdentityConstants.PhoneConfirmationToken);
+        GenerateUserTokenAsync(
+            user, 
+            EnrolmentsIdentityConstants.PhoneTokenProvider, 
+            PhonePurpose(user.PendingPhone.ToString(PhoneNumber.Format.None)));
 
     public override async Task<IdentityResult> ChangePhoneNumberAsync(EnrolmentUser user, string phoneNumber,
         string token)
     {
-        if (!await VerifyUserTokenAsync(user, EnrolmentsIdentityConstants.PhoneTokenProvider, EnrolmentsIdentityConstants.PhoneConfirmationToken, token))
+        if (!await VerifyUserTokenAsync(
+                user, 
+                EnrolmentsIdentityConstants.PhoneTokenProvider, 
+                PhonePurpose(user.PendingPhone.ToString(PhoneNumber.Format.None)),
+                token))
             return IdentityResult.Failed(ErrorDescriber.InvalidToken());
 
-        user.ConfirmPhoneChange();
+        Result result = user.ConfirmPhoneChange();
+
+        if (result.IsFailure)
+            return IdentityResult.Failed(ErrorDescriber.InvalidToken());
         
         return await UpdateAsync(user);
+    }
+
+    private string EmailPurpose(string email) =>
+        $"{EnrolmentsIdentityConstants.EmailChangeToken}:{NormalizeEmail(email)}";
+
+    private static string PhonePurpose(string phoneNumber)
+    {
+        Result<PhoneNumber> parsed = PhoneNumber.Create(phoneNumber);
+
+        if (parsed.IsFailure)
+            throw new ArgumentException("Not a valid phone number.", nameof(phoneNumber));
+
+        return $"{EnrolmentsIdentityConstants.PhoneChangeToken}:{parsed.Value.ToString(PhoneNumber.Format.None)}";
     }
 }
