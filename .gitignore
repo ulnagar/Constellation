@@ -374,6 +374,9 @@ appsettings.*.json
 /src/Constellation.Infrastructure.HangfireServer/docker-compose.yml
 docker-compose.yml
 
+# Simple Tab Saver extension
+.tablayouts/
+
 ### Client Side Libraries in Front End Projects
 /src/Constellation.Presentation.Server/wwwroot/lib/*
 /src/Constellation.Presentation.Portal.Schools/wwwroot/lib/*
